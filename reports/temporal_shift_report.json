@@ -1,0 +1,715 @@
+{
+  "distribution_shifts": {
+    "complaint_type": {
+      "tvd": 0.1116,
+      "js_distance": 0.1067,
+      "psi": 0.0637,
+      "categories": {
+        "Billing Matters": {
+          "train_pct": 0.709,
+          "val_pct": 0.803,
+          "diff_pp": 0.093,
+          "ratio_val_to_train": 1.132
+        },
+        "Emergency": {
+          "train_pct": 0.194,
+          "val_pct": 0.245,
+          "diff_pp": 0.052,
+          "ratio_val_to_train": 1.267
+        },
+        "Meter Management": {
+          "train_pct": 2.876,
+          "val_pct": 5.699,
+          "diff_pp": 2.822,
+          "ratio_val_to_train": 1.981
+        },
+        "Meter Reading": {
+          "train_pct": 0.07,
+          "val_pct": 0.108,
+          "diff_pp": 0.038,
+          "ratio_val_to_train": 1.535
+        },
+        "No Power Supply-Area": {
+          "train_pct": 31.921,
+          "val_pct": 24.098,
+          "diff_pp": -7.823,
+          "ratio_val_to_train": 0.755
+        },
+        "No Power Supply-Individual": {
+          "train_pct": 51.33,
+          "val_pct": 59.481,
+          "diff_pp": 8.15,
+          "ratio_val_to_train": 1.159
+        },
+        "Supply Issues": {
+          "train_pct": 12.899,
+          "val_pct": 9.566,
+          "diff_pp": -3.332,
+          "ratio_val_to_train": 0.742
+        }
+      }
+    },
+    "office_that_resolved_it": {
+      "tvd": 0.0295,
+      "js_distance": 0.0601,
+      "psi": 0.0204,
+      "categories": {
+        "Billing Group": {
+          "train_pct": 0.78,
+          "val_pct": 0.911,
+          "diff_pp": 0.131,
+          "ratio_val_to_train": 1.168
+        },
+        "Meter Management Group": {
+          "train_pct": 2.876,
+          "val_pct": 5.699,
+          "diff_pp": 2.822,
+          "ratio_val_to_train": 1.981
+        },
+        "Section Office": {
+          "train_pct": 96.344,
+          "val_pct": 93.39,
+          "diff_pp": -2.953,
+          "ratio_val_to_train": 0.969
+        }
+      }
+    },
+    "source": {
+      "tvd": 0.0839,
+      "js_distance": 0.0943,
+      "psi": 0.0498,
+      "categories": {
+        "Call Centre": {
+          "train_pct": 66.252,
+          "val_pct": 60.834,
+          "diff_pp": -5.417,
+          "ratio_val_to_train": 0.918
+        },
+        "Chat Bot": {
+          "train_pct": 1.4,
+          "val_pct": 1.306,
+          "diff_pp": -0.095,
+          "ratio_val_to_train": 0.932
+        },
+        "Customer Care Centre": {
+          "train_pct": 3.482,
+          "val_pct": 6.169,
+          "diff_pp": 2.687,
+          "ratio_val_to_train": 1.772
+        },
+        "E-Mail": {
+          "train_pct": 0.058,
+          "val_pct": 0.056,
+          "diff_pp": -0.003,
+          "ratio_val_to_train": 0.956
+        },
+        "Fuse Call Centre": {
+          "train_pct": 4.774,
+          "val_pct": 8.022,
+          "diff_pp": 3.248,
+          "ratio_val_to_train": 1.68
+        },
+        "IVRS": {
+          "train_pct": 12.953,
+          "val_pct": 10.189,
+          "diff_pp": -2.764,
+          "ratio_val_to_train": 0.787
+        },
+        "Mobile Application": {
+          "train_pct": 8.821,
+          "val_pct": 10.657,
+          "diff_pp": 1.836,
+          "ratio_val_to_train": 1.208
+        },
+        "Social Media": {
+          "train_pct": 0.162,
+          "val_pct": 0.055,
+          "diff_pp": -0.107,
+          "ratio_val_to_train": 0.338
+        },
+        "Website": {
+          "train_pct": 2.095,
+          "val_pct": 2.707,
+          "diff_pp": 0.612,
+          "ratio_val_to_train": 1.292
+        },
+        "WhatsApp": {
+          "train_pct": 0.003,
+          "val_pct": 0.005,
+          "diff_pp": 0.003,
+          "ratio_val_to_train": 2.024
+        }
+      }
+    },
+    "segment_rural_urban": {
+      "tvd": 0.0541,
+      "js_distance": 0.0487,
+      "psi": 0.0132,
+      "categories": {
+        "RURAL": {
+          "train_pct": 63.777,
+          "val_pct": 69.187,
+          "diff_pp": 5.41,
+          "ratio_val_to_train": 1.085
+        },
+        "URBAN": {
+          "train_pct": 36.223,
+          "val_pct": 30.813,
+          "diff_pp": -5.41,
+          "ratio_val_to_train": 0.851
+        }
+      }
+    },
+    "circle_name": {
+      "tvd": 0.0616,
+      "js_distance": 0.0632,
+      "psi": 0.0222,
+      "categories": {
+        "Electrical Circle - I ,Bhubaneswar": {
+          "train_pct": 29.319,
+          "val_pct": 23.201,
+          "diff_pp": -6.118,
+          "ratio_val_to_train": 0.791
+        },
+        "Electrical Circle - II ,Bhubaneswar": {
+          "train_pct": 25.906,
+          "val_pct": 30.145,
+          "diff_pp": 4.239,
+          "ratio_val_to_train": 1.164
+        },
+        "Electrical Circle,Cuttack": {
+          "train_pct": 19.288,
+          "val_pct": 19.247,
+          "diff_pp": -0.041,
+          "ratio_val_to_train": 0.998
+        },
+        "Electrical Circle,Dhenkanal": {
+          "train_pct": 11.993,
+          "val_pct": 13.131,
+          "diff_pp": 1.138,
+          "ratio_val_to_train": 1.095
+        },
+        "Electrical Circle,Paradeep": {
+          "train_pct": 13.494,
+          "val_pct": 14.276,
+          "diff_pp": 0.782,
+          "ratio_val_to_train": 1.058
+        }
+      }
+    },
+    "division_name": {
+      "tvd": 0.0767,
+      "js_distance": 0.0737,
+      "psi": 0.0302,
+      "categories": {
+        "AED,ATHAGADA": {
+          "train_pct": 2.456,
+          "val_pct": 2.605,
+          "diff_pp": 0.149,
+          "ratio_val_to_train": 1.061
+        },
+        "Angul Division": {
+          "train_pct": 4.081,
+          "val_pct": 4.196,
+          "diff_pp": 0.115,
+          "ratio_val_to_train": 1.028
+        },
+        "BAED,BALUGAON": {
+          "train_pct": 3.678,
+          "val_pct": 4.049,
+          "diff_pp": 0.371,
+          "ratio_val_to_train": 1.101
+        },
+        "BCDD-1 ,BHUBANESWAR": {
+          "train_pct": 1.667,
+          "val_pct": 1.268,
+          "diff_pp": -0.398,
+          "ratio_val_to_train": 0.761
+        },
+        "BCDD-2 ,BHUBANESWAR": {
+          "train_pct": 13.525,
+          "val_pct": 10.186,
+          "diff_pp": -3.339,
+          "ratio_val_to_train": 0.753
+        },
+        "BED,BHUBANESWAR": {
+          "train_pct": 10.421,
+          "val_pct": 8.205,
+          "diff_pp": -2.215,
+          "ratio_val_to_train": 0.787
+        },
+        "CDD-1,CUTTACK": {
+          "train_pct": 3.553,
+          "val_pct": 3.153,
+          "diff_pp": -0.4,
+          "ratio_val_to_train": 0.887
+        },
+        "CDD-2,CUTTACK": {
+          "train_pct": 4.217,
+          "val_pct": 3.822,
+          "diff_pp": -0.396,
+          "ratio_val_to_train": 0.906
+        },
+        "CED,CUTTACK": {
+          "train_pct": 4.981,
+          "val_pct": 4.584,
+          "diff_pp": -0.397,
+          "ratio_val_to_train": 0.92
+        },
+        "DED,DHENKANAL": {
+          "train_pct": 3.71,
+          "val_pct": 4.614,
+          "diff_pp": 0.903,
+          "ratio_val_to_train": 1.243
+        },
+        "JED,JAGATSINGPUR": {
+          "train_pct": 3.696,
+          "val_pct": 4.193,
+          "diff_pp": 0.497,
+          "ratio_val_to_train": 1.134
+        },
+        "KED1,KENDRAPARA": {
+          "train_pct": 4.515,
+          "val_pct": 5.159,
+          "diff_pp": 0.644,
+          "ratio_val_to_train": 1.143
+        },
+        "KED2,MARSHAGHAI": {
+          "train_pct": 1.783,
+          "val_pct": 1.752,
+          "diff_pp": -0.031,
+          "ratio_val_to_train": 0.982
+        },
+        "KHD , KHURDA": {
+          "train_pct": 7.152,
+          "val_pct": 8.389,
+          "diff_pp": 1.236,
+          "ratio_val_to_train": 1.173
+        },
+        "NAYAGARH Div": {
+          "train_pct": 6.24,
+          "val_pct": 6.929,
+          "diff_pp": 0.689,
+          "ratio_val_to_train": 1.11
+        },
+        "NED , NIMAPARA": {
+          "train_pct": 3.707,
+          "val_pct": 3.541,
+          "diff_pp": -0.166,
+          "ratio_val_to_train": 0.955
+        },
+        "PDP,PARADEEP": {
+          "train_pct": 3.5,
+          "val_pct": 3.173,
+          "diff_pp": -0.327,
+          "ratio_val_to_train": 0.907
+        },
+        "PED,PURI": {
+          "train_pct": 8.835,
+          "val_pct": 10.778,
+          "diff_pp": 1.943,
+          "ratio_val_to_train": 1.22
+        },
+        "SED , SALIPUR": {
+          "train_pct": 4.081,
+          "val_pct": 5.084,
+          "diff_pp": 1.003,
+          "ratio_val_to_train": 1.246
+        },
+        "TED ,TALCHER": {
+          "train_pct": 4.202,
+          "val_pct": 4.321,
+          "diff_pp": 0.12,
+          "ratio_val_to_train": 1.028
+        }
+      }
+    },
+    "category": {
+      "tvd": 0.0092,
+      "js_distance": 0.0259,
+      "psi": 0.0038,
+      "categories": {
+        "BLKSUP_DOM": {
+          "train_pct": 0.078,
+          "val_pct": 0.049,
+          "diff_pp": -0.029,
+          "ratio_val_to_train": 0.63
+        },
+        "DKJ": {
+          "train_pct": 0.06,
+          "val_pct": 0.113,
+          "diff_pp": 0.053,
+          "ratio_val_to_train": 1.892
+        },
+        "DOM_OTH": {
+          "train_pct": 87.848,
+          "val_pct": 87.0,
+          "diff_pp": -0.848,
+          "ratio_val_to_train": 0.99
+        },
+        "HTGNPR<110": {
+          "train_pct": 0.085,
+          "val_pct": 0.074,
+          "diff_pp": -0.011,
+          "ratio_val_to_train": 0.872
+        },
+        "HTGNPR>110": {
+          "train_pct": 0.0,
+          "val_pct": 0.0,
+          "diff_pp": -0.0,
+          "ratio_val_to_train": 0.0
+        },
+        "HTMLFT<110": {
+          "train_pct": 0.004,
+          "val_pct": 0.002,
+          "diff_pp": -0.002,
+          "ratio_val_to_train": 0.491
+        },
+        "HTSPPBLPRS": {
+          "train_pct": 0.023,
+          "val_pct": 0.029,
+          "diff_pp": 0.007,
+          "ratio_val_to_train": 1.286
+        },
+        "HT_ALAG_IN": {
+          "train_pct": 0.003,
+          "val_pct": 0.001,
+          "diff_pp": -0.002,
+          "ratio_val_to_train": 0.405
+        },
+        "HT_ALD_AGR": {
+          "train_pct": 0.042,
+          "val_pct": 0.033,
+          "diff_pp": -0.009,
+          "ratio_val_to_train": 0.781
+        },
+        "HT_IND_M": {
+          "train_pct": 0.117,
+          "val_pct": 0.141,
+          "diff_pp": 0.023,
+          "ratio_val_to_train": 1.197
+        },
+        "HT_IP_AGRI": {
+          "train_pct": 0.022,
+          "val_pct": 0.031,
+          "diff_pp": 0.008,
+          "ratio_val_to_train": 1.382
+        },
+        "HT_LRG_IND": {
+          "train_pct": 0.001,
+          "val_pct": 0.001,
+          "diff_pp": 0.0,
+          "ratio_val_to_train": 1.349
+        },
+        "HT_PWWSP": {
+          "train_pct": 0.014,
+          "val_pct": 0.014,
+          "diff_pp": 0.0,
+          "ratio_val_to_train": 1.022
+        },
+        "LTGNPR>110": {
+          "train_pct": 0.0,
+          "val_pct": 0.0,
+          "diff_pp": -0.0,
+          "ratio_val_to_train": 0.0
+        },
+        "LTOWNC<110": {
+          "train_pct": 0.004,
+          "val_pct": 0.001,
+          "diff_pp": -0.003,
+          "ratio_val_to_train": 0.27
+        },
+        "LT_AGR_IND": {
+          "train_pct": 0.01,
+          "val_pct": 0.015,
+          "diff_pp": 0.005,
+          "ratio_val_to_train": 1.531
+        },
+        "LT_ALD_AGR": {
+          "train_pct": 0.519,
+          "val_pct": 0.734,
+          "diff_pp": 0.215,
+          "ratio_val_to_train": 1.415
+        },
+        "LT_EV": {
+          "train_pct": 0.002,
+          "val_pct": 0.002,
+          "diff_pp": 0.001,
+          "ratio_val_to_train": 1.349
+        },
+        "LT_GENPRPS": {
+          "train_pct": 9.556,
+          "val_pct": 9.684,
+          "diff_pp": 0.128,
+          "ratio_val_to_train": 1.013
+        },
+        "LT_PMP_AGR": {
+          "train_pct": 0.686,
+          "val_pct": 1.118,
+          "diff_pp": 0.432,
+          "ratio_val_to_train": 1.629
+        },
+        "LT_PUB_LIT": {
+          "train_pct": 0.008,
+          "val_pct": 0.008,
+          "diff_pp": -0.001,
+          "ratio_val_to_train": 0.914
+        },
+        "LT_PWWSPMP": {
+          "train_pct": 0.011,
+          "val_pct": 0.013,
+          "diff_pp": 0.002,
+          "ratio_val_to_train": 1.23
+        },
+        "LT_SPBLPRS": {
+          "train_pct": 0.35,
+          "val_pct": 0.337,
+          "diff_pp": -0.013,
+          "ratio_val_to_train": 0.962
+        },
+        "MIP<110KVA": {
+          "train_pct": 0.154,
+          "val_pct": 0.193,
+          "diff_pp": 0.039,
+          "ratio_val_to_train": 1.253
+        },
+        "SIP<22KVA": {
+          "train_pct": 0.402,
+          "val_pct": 0.406,
+          "diff_pp": 0.004,
+          "ratio_val_to_train": 1.009
+        }
+      }
+    }
+  },
+  "conditional_shift_by_top_source": {
+    "Call Centre": {
+      "tvd": 0.1118,
+      "js_distance": 0.0954,
+      "psi": 0.0506,
+      "train_n": 491676,
+      "val_n": 55776
+    },
+    "IVRS": {
+      "tvd": 0.0168,
+      "js_distance": 0.0348,
+      "psi": 0.0069,
+      "train_n": 96132,
+      "val_n": 9342
+    },
+    "Mobile Application": {
+      "tvd": 0.0,
+      "js_distance": 0.0,
+      "psi": 0.0,
+      "train_n": 65465,
+      "val_n": 9771
+    },
+    "Fuse Call Centre": {
+      "tvd": 0.0048,
+      "js_distance": 0.0113,
+      "psi": 0.0007,
+      "train_n": 35429,
+      "val_n": 7355
+    },
+    "Customer Care Centre": {
+      "tvd": 0.1162,
+      "js_distance": 0.1728,
+      "psi": 0.2315,
+      "train_n": 25838,
+      "val_n": 5656
+    }
+  },
+  "recency_comparison": {
+    "early_vs_val_type_tvd": 0.116,
+    "late_vs_val_type_tvd": 0.0907,
+    "nov_vs_val_type_tvd": 0.044
+  },
+  "monthly_total_volume": {
+    "2025-04": 95574,
+    "2025-05": 109680,
+    "2025-06": 109500,
+    "2025-07": 102749,
+    "2025-08": 101908,
+    "2025-09": 91761,
+    "2025-10": 89031,
+    "2025-11": 41929,
+    "2025-12": 44615,
+    "2026-01": 47070
+  },
+  "monthly_type_share_pct": {
+    "2025-04": {
+      "Billing Matters": 1.182,
+      "Emergency": 0.179,
+      "Meter Management": 1.888,
+      "Meter Reading": 0.075,
+      "No Power Supply-Area": 28.307,
+      "No Power Supply-Individual": 54.312,
+      "Supply Issues": 14.057
+    },
+    "2025-05": {
+      "Billing Matters": 0.829,
+      "Emergency": 0.133,
+      "Meter Management": 2.208,
+      "Meter Reading": 0.069,
+      "No Power Supply-Area": 34.055,
+      "No Power Supply-Individual": 48.554,
+      "Supply Issues": 14.152
+    },
+    "2025-06": {
+      "Billing Matters": 0.532,
+      "Emergency": 0.205,
+      "Meter Management": 2.234,
+      "Meter Reading": 0.073,
+      "No Power Supply-Area": 33.125,
+      "No Power Supply-Individual": 51.112,
+      "Supply Issues": 12.719
+    },
+    "2025-07": {
+      "Billing Matters": 0.645,
+      "Emergency": 0.221,
+      "Meter Management": 3.112,
+      "Meter Reading": 0.091,
+      "No Power Supply-Area": 31.181,
+      "No Power Supply-Individual": 52.425,
+      "Supply Issues": 12.324
+    },
+    "2025-08": {
+      "Billing Matters": 0.642,
+      "Emergency": 0.188,
+      "Meter Management": 2.735,
+      "Meter Reading": 0.052,
+      "No Power Supply-Area": 32.895,
+      "No Power Supply-Individual": 51.211,
+      "Supply Issues": 12.277
+    },
+    "2025-09": {
+      "Billing Matters": 0.65,
+      "Emergency": 0.202,
+      "Meter Management": 3.184,
+      "Meter Reading": 0.068,
+      "No Power Supply-Area": 33.049,
+      "No Power Supply-Individual": 49.726,
+      "Supply Issues": 13.122
+    },
+    "2025-10": {
+      "Billing Matters": 0.383,
+      "Emergency": 0.199,
+      "Meter Management": 3.516,
+      "Meter Reading": 0.045,
+      "No Power Supply-Area": 32.725,
+      "No Power Supply-Individual": 50.579,
+      "Supply Issues": 12.554
+    },
+    "2025-11": {
+      "Billing Matters": 0.928,
+      "Emergency": 0.272,
+      "Meter Management": 6.292,
+      "Meter Reading": 0.107,
+      "No Power Supply-Area": 26.707,
+      "No Power Supply-Individual": 55.081,
+      "Supply Issues": 10.613
+    },
+    "2025-12": {
+      "Billing Matters": 0.811,
+      "Emergency": 0.224,
+      "Meter Management": 6.193,
+      "Meter Reading": 0.108,
+      "No Power Supply-Area": 23.683,
+      "No Power Supply-Individual": 59.476,
+      "Supply Issues": 9.506
+    },
+    "2026-01": {
+      "Billing Matters": 0.795,
+      "Emergency": 0.266,
+      "Meter Management": 5.231,
+      "Meter Reading": 0.108,
+      "No Power Supply-Area": 24.491,
+      "No Power Supply-Individual": 59.486,
+      "Supply Issues": 9.624
+    }
+  },
+  "type_to_office_train": {
+    "is_deterministic": true,
+    "mapping": {
+      "Billing Matters": "Billing Group",
+      "Emergency": "Section Office",
+      "Meter Management": "Meter Management Group",
+      "Meter Reading": "Billing Group",
+      "No Power Supply-Area": "Section Office",
+      "No Power Supply-Individual": "Section Office",
+      "Supply Issues": "Section Office"
+    },
+    "non_deterministic_cases": [],
+    "crosstab": {
+      "Billing Group": {
+        "Billing Matters": 5264,
+        "Emergency": 0,
+        "Meter Management": 0,
+        "Meter Reading": 522,
+        "No Power Supply-Area": 0,
+        "No Power Supply-Individual": 0,
+        "Supply Issues": 0
+      },
+      "Meter Management Group": {
+        "Billing Matters": 0,
+        "Emergency": 0,
+        "Meter Management": 21347,
+        "Meter Reading": 0,
+        "No Power Supply-Area": 0,
+        "No Power Supply-Individual": 0,
+        "Supply Issues": 0
+      },
+      "Section Office": {
+        "Billing Matters": 0,
+        "Emergency": 1437,
+        "Meter Management": 0,
+        "Meter Reading": 0,
+        "No Power Supply-Area": 236897,
+        "No Power Supply-Individual": 380939,
+        "Supply Issues": 95726
+      }
+    }
+  },
+  "type_to_office_val": {
+    "is_deterministic": true,
+    "mapping": {
+      "Billing Matters": "Billing Group",
+      "Emergency": "Section Office",
+      "Meter Management": "Meter Management Group",
+      "Meter Reading": "Billing Group",
+      "No Power Supply-Area": "Section Office",
+      "No Power Supply-Individual": "Section Office",
+      "Supply Issues": "Section Office"
+    },
+    "non_deterministic_cases": [],
+    "crosstab": {
+      "Billing Group": {
+        "Billing Matters": 736,
+        "Emergency": 0,
+        "Meter Management": 0,
+        "Meter Reading": 99,
+        "No Power Supply-Area": 0,
+        "No Power Supply-Individual": 0,
+        "Supply Issues": 0
+      },
+      "Meter Management Group": {
+        "Billing Matters": 0,
+        "Emergency": 0,
+        "Meter Management": 5225,
+        "Meter Reading": 0,
+        "No Power Supply-Area": 0,
+        "No Power Supply-Individual": 0,
+        "Supply Issues": 0
+      },
+      "Section Office": {
+        "Billing Matters": 0,
+        "Emergency": 225,
+        "Meter Management": 0,
+        "Meter Reading": 0,
+        "No Power Supply-Area": 22094,
+        "No Power Supply-Individual": 54535,
+        "Supply Issues": 8771
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "task": "complaint_type",
+  "model": "xgboost",
+  "n_samples": 91685,
+  "accuracy": 0.57624475104979,
+  "macro_f1": 0.377117645356392,
+  "weighted_f1": 0.6091240783575771,
+  "macro_precision": 0.3651015118459669,
+  "macro_recall": 0.502612160523984,
+  "weighted_precision": 0.658816915341856,
+  "weighted_recall": 0.57624475104979,
+  "per_class": {
+    "Billing Matters": {
+      "precision": 0.20551378446115287,
+      "recall": 0.3342391304347826,
+      "f1": 0.2545266425245732,
+      "support": 736
+    },
+    "Emergency": {
+      "precision": 0.031083953241232733,
+      "recall": 0.52,
+      "f1": 0.05866131862622211,
+      "support": 225
+    },
+    "Meter Management": {
+      "precision": 0.829472217383731,
+      "recall": 0.9113875598086124,
+      "f1": 0.8685026445376619,
+      "support": 5225
+    },
+    "Meter Reading": {
+      "precision": 0.02503793626707132,
+      "recall": 0.3333333333333333,
+      "f1": 0.0465772759350741,
+      "support": 99
+    },
+    "No Power Supply-Area": {
+      "precision": 0.465936206476747,
+      "recall": 0.433058748981624,
+      "f1": 0.44889629125712543,
+      "support": 22094
+    },
+    "No Power Supply-Individual": {
+      "precision": 0.8053318650056209,
+      "recall": 0.643660034840011,
+      "f1": 0.7154766515154604,
+      "support": 54535
+    },
+    "Supply Issues": {
+      "precision": 0.19333462008621244,
+      "recall": 0.3426063162695246,
+      "f1": 0.2471826930986263,
+      "support": 8771
+    }
+  },
+  "emergency_recall": 0.52,
+  "emergency_precision": 0.031083953241232733,
+  "emergency_f1": 0.05866131862622211,
+  "labels": [
+    "Billing Matters",
+    "Emergency",
+    "Meter Management",
+    "Meter Reading",
+    "No Power Supply-Area",
+    "No Power Supply-Individual",
+    "Supply Issues"
+  ],
+  "confusion_matrix": [
+    [
+      246,
+      7,
+      445,
+      13,
+      4,
+      15,
+      6
+    ],
+    [
+      0,
+      117,
+      2,
+      0,
+      8,
+      67,
+      31
+    ],
+    [
+      282,
+      12,
+      4762,
+      21,
+      46,
+      84,
+      18
+    ],
+    [
+      0,
+      1,
+      10,
+      33,
+      4,
+      46,
+      5
+    ],
+    [
+      264,
+      757,
+      145,
+      184,
+      9568,
+      5660,
+      5516
+    ],
+    [
+      342,
+      2547,
+      311,
+      920,
+      8351,
+      35102,
+      6962
+    ],
+    [
+      63,
+      323,
+      66,
+      147,
+      2554,
+      2613,
+      3005
+    ]
+  ],
+  "classification_report_text": "                            precision    recall  f1-score   support\n\n           Billing Matters     0.2055    0.3342    0.2545       736\n                 Emergency     0.0311    0.5200    0.0587       225\n          Meter Management     0.8295    0.9114    0.8685      5225\n             Meter Reading     0.0250    0.3333    0.0466        99\n      No Power Supply-Area     0.4659    0.4331    0.4489     22094\nNo Power Supply-Individual     0.8053    0.6437    0.7155     54535\n             Supply Issues     0.1933    0.3426    0.2472      8771\n\n                  accuracy                         0.5762     91685\n                 macro avg     0.3651    0.5026    0.3771     91685\n              weighted avg     0.6588    0.5762    0.6091     91685\n",
+  "fit_seconds": 116.36,
+  "predict_seconds": 1.32
+}

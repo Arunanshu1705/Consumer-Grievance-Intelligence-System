@@ -1,0 +1,23 @@
+# Data files (hackathon data-use terms: never commit raw data)
+dataset/*.parquet
+dataset/*.csv
+dataset/DATA_DICTIONARY.md
+dataset/DATASET_README.md
+
+# Saved model artifacts
+models/*.joblib
+models/*.pkl
+
+# Python cache & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# Notebooks & OS
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

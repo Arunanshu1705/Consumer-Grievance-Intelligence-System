@@ -1,0 +1,25 @@
+# Core data & IO
+numpy>=2.0.0
+pandas>=2.2.0
+pyarrow>=17.0.0
+fsspec>=2024.0.0
+aiohttp>=3.9.0
+requests>=2.31.0
+
+# Machine Learning (Phase 1)
+scikit-learn>=1.5.0
+joblib>=1.4.0
+
+# Visualization & EDA
+matplotlib>=3.9.0
+seaborn>=0.13.0
+
+# Advanced ML & imbalance (Phase 2)
+scipy>=1.13.0
+xgboost>=2.1.0
+catboost>=1.2.7
+lightgbm>=4.5.0
+imbalanced-learn>=0.12.0
+
+# Future dashboard
+# streamlit>=1.40.0

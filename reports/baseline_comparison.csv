@@ -1,0 +1,5 @@
+task,model,accuracy,macro_f1,weighted_f1,macro_precision,macro_recall,emergency_recall
+complaint_type,dummy_most_frequent,0.5948,0.1066,0.4437,0.085,0.1429,0.0
+complaint_type,logreg_balanced,0.4026,0.3055,0.4755,0.3494,0.5431,0.7556
+office_that_resolved_it,dummy_most_frequent,0.9339,0.3219,0.902,0.3113,0.3333,
+office_that_resolved_it,logreg_balanced,0.9315,0.6112,0.9514,0.6201,0.7253,

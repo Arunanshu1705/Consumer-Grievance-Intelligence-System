@@ -1,0 +1,303 @@
+{
+  "train_shape": [
+    742132,
+    16
+  ],
+  "val_shape": [
+    91685,
+    16
+  ],
+  "train_complaint_type_counts": {
+    "No Power Supply-Individual": 380939,
+    "No Power Supply-Area": 236897,
+    "Supply Issues": 95726,
+    "Meter Management": 21347,
+    "Billing Matters": 5264,
+    "Emergency": 1437,
+    "Meter Reading": 522
+  },
+  "train_complaint_type_pct": {
+    "No Power Supply-Individual": 51.33,
+    "No Power Supply-Area": 31.921,
+    "Supply Issues": 12.899,
+    "Meter Management": 2.876,
+    "Billing Matters": 0.709,
+    "Emergency": 0.194,
+    "Meter Reading": 0.07
+  },
+  "val_complaint_type_counts": {
+    "No Power Supply-Individual": 54535,
+    "No Power Supply-Area": 22094,
+    "Supply Issues": 8771,
+    "Meter Management": 5225,
+    "Billing Matters": 736,
+    "Emergency": 225,
+    "Meter Reading": 99
+  },
+  "train_office_counts": {
+    "Section Office": 714999,
+    "Meter Management Group": 21347,
+    "Billing Group": 5786
+  },
+  "train_office_pct": {
+    "Section Office": 96.344,
+    "Meter Management Group": 2.876,
+    "Billing Group": 0.78
+  },
+  "val_office_counts": {
+    "Section Office": 85625,
+    "Meter Management Group": 5225,
+    "Billing Group": 835
+  },
+  "monthly_volume_train": {
+    "2025-04": 95574,
+    "2025-05": 109680,
+    "2025-06": 109500,
+    "2025-07": 102749,
+    "2025-08": 101908,
+    "2025-09": 91761,
+    "2025-10": 89031,
+    "2025-11": 41929
+  },
+  "monthly_volume_val": {
+    "2025-12": 44615,
+    "2026-01": 47070
+  },
+  "source_counts_train": {
+    "Call Centre": 491676,
+    "IVRS": 96132,
+    "Mobile Application": 65465,
+    "Fuse Call Centre": 35429,
+    "Customer Care Centre": 25838,
+    "Website": 15549,
+    "Chat Bot": 10392,
+    "Social Media": 1199,
+    "E-Mail": 432,
+    "WhatsApp": 20
+  },
+  "segment_counts_train": {
+    "RURAL": 473308,
+    "URBAN": 268824
+  },
+  "category_counts_train": {
+    "DOM_OTH": 651945,
+    "LT_GENPRPS": 70920,
+    "LT_PMP_AGR": 5093,
+    "LT_ALD_AGR": 3851,
+    "SIP<22KVA": 2985,
+    "LT_SPBLPRS": 2600,
+    "MIP<110KVA": 1143,
+    "HT_IND_M": 872,
+    "HTGNPR<110": 631,
+    "BLKSUP_DOM": 578,
+    "DKJ": 445,
+    "HT_ALD_AGR": 311,
+    "HTSPPBLPRS": 170,
+    "HT_IP_AGRI": 164,
+    "HT_PWWSP": 103,
+    "LT_PWWSPMP": 79,
+    "LT_AGR_IND": 74,
+    "LT_PUB_LIT": 62,
+    "HTMLFT<110": 33,
+    "LTOWNC<110": 30
+  },
+  "category_unique_count": 25,
+  "complaint_status_counts_train": {
+    "Notification Closed": 738467,
+    "Notification Cancelled": 3480,
+    "Notification Process Complete": 124,
+    "Notification on Hold": 36,
+    "Returned to MBC": 17,
+    "Service Order Creation Pending": 4,
+    "Proceed without SO": 3,
+    "Service Ord Data Entry Pending": 1
+  },
+  "complaint_sub_type_unique_count": 11,
+  "geo_cardinality_train": {
+    "circle_name": 5,
+    "division_name": 20,
+    "sub_division_name": 65,
+    "section_name": 246
+  },
+  "type_vs_office_train": {
+    "Billing Group": {
+      "Billing Matters": 5264,
+      "Emergency": 0,
+      "Meter Management": 0,
+      "Meter Reading": 522,
+      "No Power Supply-Area": 0,
+      "No Power Supply-Individual": 0,
+      "Supply Issues": 0
+    },
+    "Meter Management Group": {
+      "Billing Matters": 0,
+      "Emergency": 0,
+      "Meter Management": 21347,
+      "Meter Reading": 0,
+      "No Power Supply-Area": 0,
+      "No Power Supply-Individual": 0,
+      "Supply Issues": 0
+    },
+    "Section Office": {
+      "Billing Matters": 0,
+      "Emergency": 1437,
+      "Meter Management": 0,
+      "Meter Reading": 0,
+      "No Power Supply-Area": 236897,
+      "No Power Supply-Individual": 380939,
+      "Supply Issues": 95726
+    }
+  },
+  "resolution_hours_by_type_train": {
+    "Billing Matters": {
+      "count": 5264,
+      "median": 715.92,
+      "mean": 2698.28,
+      "p90": 8712.52,
+      "p95": 10266.56,
+      "max": 11957.04
+    },
+    "Emergency": {
+      "count": 1437,
+      "median": 4.27,
+      "mean": 10.74,
+      "p90": 25.51,
+      "p95": 42.64,
+      "max": 244.18
+    },
+    "Meter Management": {
+      "count": 21285,
+      "median": 749.64,
+      "mean": 1354.98,
+      "p90": 3000.13,
+      "p95": 4749.04,
+      "max": 12174.96
+    },
+    "Meter Reading": {
+      "count": 522,
+      "median": 46.55,
+      "mean": 65.49,
+      "p90": 151.54,
+      "p95": 173.3,
+      "max": 247.75
+    },
+    "No Power Supply-Area": {
+      "count": 236861,
+      "median": 15.1,
+      "mean": 43.87,
+      "p90": 100.96,
+      "p95": 179.99,
+      "max": 1892.54
+    },
+    "No Power Supply-Individual": {
+      "count": 380896,
+      "median": 21.2,
+      "mean": 98.38,
+      "p90": 371.55,
+      "p95": 615.63,
+      "max": 1272.29
+    },
+    "Supply Issues": {
+      "count": 95726,
+      "median": 796.93,
+      "mean": 903.24,
+      "p90": 1876.61,
+      "p95": 2232.41,
+      "max": 9815.64
+    }
+  },
+  "response_time_rules_preview": [
+    {
+      "description_of_complaint": "Description of Complaint",
+      "specified_period": "Specified Period"
+    },
+    {
+      "description_of_complaint": "Normal Fuse-off in",
+      "specified_period": NaN
+    },
+    {
+      "description_of_complaint": "Town/ Cities (within 6 hours)",
+      "specified_period": "6 Hrs"
+    },
+    {
+      "description_of_complaint": "Rural ( within 24 hours)",
+      "specified_period": "24 Hrs"
+    },
+    {
+      "description_of_complaint": "Line Break down",
+      "specified_period": NaN
+    },
+    {
+      "description_of_complaint": "Town/ Cities (Within 12 hours)",
+      "specified_period": "12 Hrs"
+    },
+    {
+      "description_of_complaint": "Rural ( within 24 hours)",
+      "specified_period": "24 Hrs"
+    },
+    {
+      "description_of_complaint": "Major Break - Down",
+      "specified_period": NaN
+    },
+    {
+      "description_of_complaint": "Town/ Cities ( within 24 hours)",
+      "specified_period": "24 Hrs"
+    },
+    {
+      "description_of_complaint": "Rural (within 48 hours)",
+      "specified_period": "48 Hrs"
+    },
+    {
+      "description_of_complaint": "Distribution Transformer failure",
+      "specified_period": NaN
+    },
+    {
+      "description_of_complaint": "Town/ Cities (within 24 hours)",
+      "specified_period": "24 hrs"
+    },
+    {
+      "description_of_complaint": "Rural (within 48 hours)",
+      "specified_period": "48 Hrs"
+    },
+    {
+      "description_of_complaint": "Quality of Power supply",
+      "specified_period": NaN
+    },
+    {
+      "description_of_complaint": "Voltage Beyond Prescribed Limit",
+      "specified_period": NaN
+    },
+    {
+      "description_of_complaint": "Improve the voltage variation within 15 days of original complaint if no expansion / enhancement of network is involved",
+      "specified_period": "15 days"
+    },
+    {
+      "description_of_complaint": "Resolve the complaint within 120 days, in case of upto 11 kv &",
+      "specified_period": "120 days"
+    },
+    {
+      "description_of_complaint": "Resolve the complaint within 180 days, in case of upto 33 kv",
+      "specified_period": "180 days"
+    },
+    {
+      "description_of_complaint": "Complaints about meter",
+      "specified_period": NaN
+    },
+    {
+      "description_of_complaint": "No. of replacement of burnt meters (if cause not attributable to consumer)within 30 working  days of removal of the meter.",
+      "specified_period": "30 working days"
+    },
+    {
+      "description_of_complaint": "No. of replacement of burnt meters in all other cases(Within 15 days of receiving the payment from consumers)",
+      "specified_period": "15 days"
+    },
+    {
+      "description_of_complaint": "Complaints about consumer ' s bills",
+      "specified_period": NaN
+    },
+    {
+      "description_of_complaint": "Resolve the complaint regarding electricity bills",
+      "specified_period": "30 days"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "task": "office_that_resolved_it",
+  "model": "office_hier_prob_calibrated",
+  "n_samples": 91685,
+  "accuracy": 0.9865190598243988,
+  "macro_f1": 0.7411687281359726,
+  "weighted_f1": 0.985760943523654,
+  "macro_precision": 0.7603104004986411,
+  "macro_recall": 0.7257030764650283,
+  "weighted_precision": 0.9851237584128186,
+  "weighted_recall": 0.9865190598243988,
+  "per_class": {
+    "Billing Group": {
+      "precision": 0.3755795981452859,
+      "recall": 0.29101796407185626,
+      "f1": 0.32793522267206476,
+      "support": 835
+    },
+    "Meter Management Group": {
+      "precision": 0.9096799528764972,
+      "recall": 0.8866985645933014,
+      "f1": 0.8980422562512115,
+      "support": 5225
+    },
+    "Section Office": {
+      "precision": 0.9956716504741404,
+      "recall": 0.999392700729927,
+      "f1": 0.9975287054846418,
+      "support": 85625
+    }
+  },
+  "labels": [
+    "Billing Group",
+    "Meter Management Group",
+    "Section Office"
+  ],
+  "confusion_matrix": [
+    [
+      243,
+      441,
+      151
+    ],
+    [
+      371,
+      4633,
+      221
+    ],
+    [
+      33,
+      19,
+      85573
+    ]
+  ],
+  "classification_report_text": "                        precision    recall  f1-score   support\n\n         Billing Group     0.3756    0.2910    0.3279       835\nMeter Management Group     0.9097    0.8867    0.8980      5225\n        Section Office     0.9957    0.9994    0.9975     85625\n\n              accuracy                         0.9865     91685\n             macro avg     0.7603    0.7257    0.7412     91685\n          weighted avg     0.9851    0.9865    0.9858     91685\n",
+  "fit_seconds": 60.3,
+  "predict_seconds": 3.6,
+  "multipliers": {
+    "Billing Group": 2.933,
+    "Meter Management Group": 0.858,
+    "Section Office": 0.398
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "train": {
+    "rows": 742132,
+    "columns": 16,
+    "column_names": [
+      "complaint_id",
+      "complaint_date",
+      "complaint_time",
+      "source",
+      "complaint_type",
+      "complaint_sub_type",
+      "complaint_status",
+      "completion_by_date",
+      "completion_time",
+      "circle_name",
+      "division_name",
+      "sub_division_name",
+      "section_name",
+      "segment_rural_urban",
+      "category",
+      "office_that_resolved_it"
+    ],
+    "missing_values": {
+      "completion_by_date": 61
+    },
+    "total_missing_cells": 61,
+    "duplicate_rows": 0,
+    "duplicate_complaint_ids": 0,
+    "invalid_registration_timestamps": 0,
+    "date_min": "2025-04-01 00:02:07",
+    "date_max": "2025-11-30 23:56:34",
+    "missing_targets": {
+      "complaint_type": 0,
+      "office_that_resolved_it": 0
+    },
+    "resolution_hours_summary": {
+      "valid_count": 742071,
+      "missing_count": 61,
+      "negative_count": 80,
+      "zero_count": 0,
+      "gt_720h_30d_count": 77268,
+      "min": -22.3128,
+      "median": 24.9519,
+      "p90": 743.8878,
+      "p95": 1193.5138,
+      "p99": 2456.6014,
+      "max": 12174.9561
+    },
+    "empty_string_values": {}
+  },
+  "val": {
+    "rows": 91685,
+    "columns": 16,
+    "column_names": [
+      "complaint_id",
+      "complaint_date",
+      "complaint_time",
+      "source",
+      "complaint_type",
+      "complaint_sub_type",
+      "complaint_status",
+      "completion_by_date",
+      "completion_time",
+      "circle_name",
+      "division_name",
+      "sub_division_name",
+      "section_name",
+      "segment_rural_urban",
+      "category",
+      "office_that_resolved_it"
+    ],
+    "missing_values": {
+      "completion_by_date": 72
+    },
+    "total_missing_cells": 72,
+    "duplicate_rows": 0,
+    "duplicate_complaint_ids": 0,
+    "invalid_registration_timestamps": 0,
+    "date_min": "2025-12-01 00:01:43",
+    "date_max": "2026-01-31 23:58:37",
+    "missing_targets": {
+      "complaint_type": 0,
+      "office_that_resolved_it": 0
+    },
+    "resolution_hours_summary": {
+      "valid_count": 91613,
+      "missing_count": 72,
+      "negative_count": 11,
+      "zero_count": 0,
+      "gt_720h_30d_count": 3141,
+      "min": -18.4844,
+      "median": 25.3706,
+      "p90": 340.7923,
+      "p95": 601.4512,
+      "p99": 1368.7339,
+      "max": 8053.1633
+    },
+    "empty_string_values": {}
+  },
+  "unseen_categories_val_vs_train": {},
+  "chronological_check_train_val": {
+    "train_max_date": "2025-11-30",
+    "val_min_date": "2025-12-01",
+    "strictly_chronological": true
+  },
+  "test_schema_verification": {
+    "rows": 122466,
+    "columns": 10,
+    "column_names": [
+      "complaint_id",
+      "complaint_date",
+      "complaint_time",
+      "source",
+      "circle_name",
+      "division_name",
+      "sub_division_name",
+      "section_name",
+      "segment_rural_urban",
+      "category"
+    ],
+    "missing_intake_columns": [],
+    "withheld_target_columns_absent": true,
+    "unexpected_target_columns_found": []
+  },
+  "response_time_rules": {
+    "rows": 23,
+    "columns": [
+      "description_of_complaint",
+      "specified_period"
+    ],
+    "missing_values": {
+      "specified_period": 8
+    }
+  }
+}
