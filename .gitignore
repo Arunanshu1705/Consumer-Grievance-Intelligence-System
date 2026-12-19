@@ -21,3 +21,16 @@ env/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+# CatBoost training artifacts
+catboost_info/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Local datasets
+dataset/*.parquet
