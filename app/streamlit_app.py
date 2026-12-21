@@ -500,59 +500,110 @@ elif page == "AI Intelligence":
     st.caption(f"Manifest version {manifest.get('manifest_version','Unavailable')} · generated {manifest.get('generated_at','date unavailable')}")
 
 elif page == "Outage & Emergency Monitoring":
-    header("Outage & emergency monitoring","Review emergency triage signals and inspect outage cluster candidates from labeled records.","CONTROL ROOM")
+    header("Outage & Emergency Monitoring","Investigate historical outage-cluster candidates and model-generated emergency triage signals.","CONTROL ROOM · HISTORICAL VALIDATION DATA")
     d,err=section_data("val")
+    st.warning("AI-generated emergency flags are triage signals and require human verification. Historical validation records and candidate clusters are not live operational alerts.")
     if d is None: st.warning(f"Monitoring data unavailable: {err}")
     else:
-        c1,c2=st.columns(2)
-        with c1:
-            st.subheader("Emergency monitoring")
-            st.info("Emergency results are model triage signals and require human review.")
-            n=st.slider("Validation rows to score",10,500,100,key="em_n")
-            if st.button("Score emergency risk",type="primary"):
-                try:
-                    result=run_predictions(d.tail(n).reset_index(drop=True))
-                    alerts=d.tail(n).reset_index(drop=True).copy()
-                    alerts["risk_score"]=result["emergency_prob"]; alerts["review_required"]=result["emergency_flag"]
-                    st.session_state["emergency_results"]=alerts
-                except Exception as exc: st.error(f"Emergency scoring failed: {type(exc).__name__}: {exc}")
-            alerts=st.session_state.get("emergency_results")
-            if alerts is not None:
-                show=[x for x in ["risk_score","review_required","section_name","division_name","complaint_date","complaint_time"] if x in alerts]
-                st.dataframe(alerts[show].sort_values("risk_score",ascending=False),use_container_width=True,hide_index=True)
-            else: st.caption("No emergency scoring run has been requested in this session.")
-        with c2:
-            st.subheader("Outage cluster candidates")
-            st.caption("Candidates are heuristic detections; they are not confirmed outages.")
-            n2=st.slider("Chronological records",1000,20000,5000,step=1000,key="out_n")
-            level=st.selectbox("Administrative level",["section_name","sub_division_name","division_name"])
-            if st.button("Detect outage candidates",type="primary"):
-                try:
-                    from src.outage_detection import OutageConfig,detect_outage_clusters
-                    sample=d.tail(min(n2,len(d))).reset_index(drop=True)
-                    found=detect_outage_clusters(sample,OutageConfig(geo_level=level))
-                    st.session_state["outage_results"]=found
-                except Exception as exc: st.error(f"Outage detection failed: {type(exc).__name__}: {exc}")
-            found=st.session_state.get("outage_results")
-            if found is not None:
-                st.metric("Candidate clusters",len(found))
-                if len(found): st.dataframe(found,use_container_width=True,hide_index=True)
-                else: st.info("No candidate clusters detected in this sample.")
-            else: st.caption("No outage detection run has been requested in this session.")
-    st.subheader("Geographic distribution")
-    st.info("No latitude/longitude fields are exposed by the current dataset. Administrative area charts are used instead of inferred map coordinates.")
+        dates=pd.to_datetime(d.get("complaint_date"),errors="coerce")
+        valid=dates.dropna()
+        if len(valid):
+            lo,hi=valid.min().date(),valid.max().date()
+            selected=st.date_input("Reporting period · validation records",value=(lo,hi),key="monitor_period")
+            start,end=selected if isinstance(selected,tuple) and len(selected)==2 else (lo,hi)
+            frame=filter_reporting_period(d,start,end)
+        else: start=end=None; frame=d.iloc[0:0].copy()
+        section_heading("Outage-cluster candidates","Unsupervised No Power Supply volume anomalies · candidates only, never confirmed outages")
+        controls=st.columns(3)
+        with controls[0]: n2=st.slider("Chronological validation records",1000,20000,5000,step=1000,key="out_n")
+        with controls[1]: level=st.selectbox("Administrative level",["section_name","sub_division_name","division_name"],key="out_level")
+        with controls[2]: st.caption("Method: hourly counts, minimum count threshold, strictly-past same-hour-of-week z-score and robust MAD.")
+        if st.button("Detect outage candidates",type="primary"):
+            try:
+                from src.outage_detection import OutageConfig,detect_outage_clusters
+                sample=frame.tail(min(n2,len(frame))).reset_index(drop=True)
+                st.session_state["outage_results"]=detect_outage_clusters(sample,OutageConfig(geo_level=level))
+                st.session_state["outage_scope"]=(str(start),str(end),level)
+            except Exception as exc: st.error(f"Outage detection failed ({type(exc).__name__}). Review the selected data and retry.")
+        found=st.session_state.get("outage_results")
+        if found is None: found=pd.DataFrame()
+        if st.session_state.get("outage_scope")!=(str(start),str(end),level): found=pd.DataFrame()
+        if len(found):
+            found=found.copy(); found["Detection time"]=pd.to_datetime(found["bin_start"],errors="coerce"); found=found[found["Detection time"].between(pd.Timestamp(start),pd.Timestamp(end)+pd.Timedelta(days=1)-pd.Timedelta(nanoseconds=1))] if start else found.iloc[0:0]
+            found["Area"]=found["geo_value"].fillna("Unknown"); found["Method"]=found.apply(lambda r:", ".join(name for name,key in [("Rule threshold","rule_threshold_hit"),("Z-score","z_score_hit"),("MAD","mad_hit")] if bool(r.get(key,False))),axis=1)
+        location_options=sorted(found["Area"].unique()) if len(found) else []
+        selected_areas=st.multiselect("Administrative area",location_options,default=location_options,key="out_areas")
+        if len(found) and selected_areas: found=found[found.Area.isin(selected_areas)]
+        c1,c2,c3=st.columns(3)
+        with c1: metric("Candidate clusters",f"{len(found):,}","Selected period · historical validation")
+        with c2: metric("Affected areas",f"{found.Area.nunique():,}" if len(found) else "0","Administrative locations")
+        with c3: metric("Associated complaints",f"{int(found.no_power_supply_count.sum()):,}" if len(found) else "0","No Power Supply records in candidate bins")
+        if len(found):
+            show=found.rename(columns={"Detection time":"Detection time","geo_level":"Administrative level","no_power_supply_count":"Complaints","confidence":"Heuristic confidence","bin_end":"Window end"})
+            st.dataframe(show[[c for c in ["Detection time","Administrative level","Area","Complaints","Method","Heuristic confidence","Window end"] if c in show]].sort_values("Detection time",ascending=False),use_container_width=True,hide_index=True)
+            with st.expander("Inspect candidate details"): st.dataframe(found,use_container_width=True,hide_index=True)
+            trend=found.assign(day=found["Detection time"].dt.normalize()).groupby("day").size().reindex(pd.date_range(pd.Timestamp(start),pd.Timestamp(end),freq="D"),fill_value=0).rename("Candidate clusters").rename_axis("Date").reset_index()
+            fig=px.line(trend,x="Date",y="Candidate clusters",markers=True,color_discrete_sequence=["#2864E8"]); fig.update_xaxes(tickformat="%d %b",title_text=None); fig.update_yaxes(title_text=None); render_chart(fig)
+        else: empty_state("No outage-cluster candidates match this period and administrative filter. Run detection to refresh candidates.")
+        st.caption("No geographic coordinates are available in these records. The monitoring view uses administrative locations; it does not infer map positions.")
+        section_heading("Emergency complaint monitoring","Scores are generated on request from the active detector")
+        ec=st.columns(3)
+        with ec[0]: en=st.slider("Validation records to score",10,500,100,key="em_n")
+        with ec[1]: st.caption(f"Selected reporting range: {start} – {end}" if start else "No valid dates")
+        with ec[2]: st.caption("Predicted threshold is returned by the active model; it is not changed here.")
+        if st.button("Score emergency risk",type="primary"):
+            try:
+                sample=frame.tail(min(en,len(frame))).reset_index(drop=True)
+                result=run_predictions(sample)
+                alerts=sample.copy()
+                alerts["risk_score"]=result.get("emergency_prob",np.full(len(sample),np.nan))
+                alerts["review_required"]=result.get("emergency_flag",pd.Series(False,index=sample.index))
+                alerts["threshold"]=result.get("emergency_threshold",np.nan)
+                st.session_state["emergency_results"]=alerts; st.session_state["emergency_scope"]=(str(start),str(end))
+            except Exception as exc: st.error(f"Emergency scoring failed ({type(exc).__name__}). Check model availability and retry.")
+        alerts=st.session_state.get("emergency_results")
+        if alerts is not None and st.session_state.get("emergency_scope")== (str(start),str(end)):
+            alerts=alerts.copy(); alerts["risk_score"]=pd.to_numeric(alerts["risk_score"],errors="coerce"); alerts=alerts[alerts.risk_score.notna()]
+            flagged=alerts[alerts.review_required.astype(bool)].sort_values("risk_score",ascending=False)
+            ec=st.columns(3)
+            with ec[0]: metric("Scored complaints",f"{len(alerts):,}","Selected historical validation sample")
+            with ec[1]: metric("Potentially urgent flags",f"{len(flagged):,}","Human review required")
+            with ec[2]: metric("Model threshold",f"{alerts.threshold.dropna().iloc[0]:.3f}" if alerts.threshold.notna().any() else "N/A","Returned by active detector")
+            if len(alerts):
+                fig=px.histogram(alerts,x="risk_score",nbins=20,color_discrete_sequence=["#DC4C4C"]); fig.update_xaxes(title_text="Emergency risk score"); fig.update_yaxes(title_text="Complaints"); render_chart(fig)
+            cols=[c for c in ["complaint_id","complaint_date","complaint_time","circle_name","division_name","sub_division_name","section_name","risk_score","threshold","review_required"] if c in alerts]
+            st.dataframe(flagged[cols].head(200),use_container_width=True,hide_index=True)
+        else: empty_state("No emergency scoring results for this reporting period. Run scoring to review historical model signals.")
 
 elif page == "SLA & Resolution Tracking":
-    header("SLA & resolution tracking","Interpret response deadlines with explicit rule ambiguity and missing-data states.","SERVICE PERFORMANCE")
+    header("SLA & Resolution Tracking","Review rule-based service outcomes and actual resolution duration separately from model estimates.","SERVICE PERFORMANCE")
     d,err=section_data("val")
     if d is None: st.warning(f"SLA data unavailable: {err}")
     else:
+        valid_dates=pd.to_datetime(d.complaint_date,errors="coerce").dropna()
+        if len(valid_dates):
+            min_date,max_date=valid_dates.min().date(),valid_dates.max().date()
+            selected=st.date_input("Reporting period · validation dataset",value=(min_date,max_date),key="sla_period")
+            start,end=selected if isinstance(selected,tuple) and len(selected)==2 else (min_date,max_date)
+            date_values=pd.to_datetime(d.complaint_date,errors="coerce").dt.normalize()
+            frame=d.loc[date_values.between(pd.Timestamp(start),pd.Timestamp(end))].copy()
+        else: frame=d.iloc[0:0].copy(); start=end=None
+        filter_cols=st.columns(4)
+        options={"complaint_type":"Complaint category","circle_name":"Circle","division_name":"Division","sub_division_name":"Sub-division"}
+        selected_filters={}
+        for col,(field,label) in zip(filter_cols,options.items()):
+            with col:
+                values=sorted(frame[field].fillna("Unknown").astype(str).unique()) if field in frame else []
+                selected_filters[field]=st.multiselect(label,values,key=f"sla_filter_{field}")
+        for field,values in selected_filters.items():
+            if values: frame=frame[frame[field].fillna("Unknown").astype(str).isin(values)]
         a,b=st.columns(2)
-        with a: count=st.slider("Records to evaluate",100,10000,2000,step=100)
-        with b: now_mode=st.selectbox("Reference time",["Historical evaluation (latest record + 60 days)","Current time"])
+        with a: count=st.slider("Maximum records to evaluate",100,10000,5000,step=100)
+        with b: now_mode=st.selectbox("Open-case reference time",["Latest selected record + 60 days (historical evaluation)","Current time"])
+        st.caption("SLA states: resolved within deadline = compliant; resolved after deadline = confirmed breach; overdue = open past conservative deadline; possible breach zone = rule ambiguity; no applicable rule = manual review. Working-day rules skip Sundays; public-holiday calendars are not available.")
         if st.button("Compute SLA status",type="primary"):
             try:
-                table=sla_monitor.compute_sla_table(d.tail(min(count,len(d))).reset_index(drop=True),rules=get_rules())
+                table=sla_monitor.compute_sla_table(frame.tail(min(count,len(frame))).reset_index(drop=True),rules=get_rules())
                 now=table.registered_at.max()+pd.Timedelta(days=60) if now_mode.startswith("Historical") else pd.Timestamp.now()
                 table["sla_status"]=sla_monitor.classify_sla_status(table,now=now)
                 st.session_state["sla_results"]=table
@@ -560,24 +611,45 @@ elif page == "SLA & Resolution Tracking":
         table=st.session_state.get("sla_results")
         if table is not None:
             status=table.sla_status.astype(str)
-            mapping={"within_sla":"Within SLA","resolved_within_sla":"Within SLA","overdue":"Overdue","resolved_after_sla":"Confirmed Breach","ambiguous_rule":"Ambiguous Rule Mapping","possible_breach_zone":"Ambiguous Rule Mapping","missing_information":"Missing Information","manual_review_required":"Manual Review Required"}
+            mapping={"resolved_within_sla":"SLA compliant","resolved_after_sla":"Confirmed breach","overdue":"Open · overdue","possible_breach_zone":"Ambiguous · possible breach zone","approaching_deadline":"Open · approaching deadline","on_track":"Open · on track","no_applicable_rule":"Unmatched · manual review"}
             display=status.map(lambda x:mapping.get(x,x.replace("_"," ").title()))
             counts=display.value_counts()
-            cols=st.columns(4)
-            for col,label in zip(cols,["Within SLA","Confirmed Breach","Overdue","Ambiguous Rule Mapping"]):
-                with col: metric(label,f"{int(counts.get(label,0)):,}","Computed SLA records")
-            st.subheader("SLA status distribution")
-            st.plotly_chart(px.bar(counts.rename_axis("Status").reset_index(name="Complaints"),x="Status",y="Complaints",color="Status",color_discrete_sequence=["#16845B","#D94B4B","#D99A24","#738196"]),use_container_width=True)
-            filters=[c for c in ["complaint_type","section_name","sla_status"] if c in table]
-            with st.expander("Filters"): 
-                selected={c:st.multiselect(c.replace("_"," ").title(),sorted(table[c].dropna().astype(str).unique())) for c in filters}
-            view=table.copy()
-            for c,values in selected.items():
-                if values: view=view[view[c].astype(str).isin(values)]
-            st.dataframe(view,use_container_width=True,hide_index=True)
-            st.download_button("Download SLA table",view.to_csv(index=False),"gridintel_sla.csv","text/csv")
-            st.caption("SLA calculations depend on rule mapping. Multiple candidate rules are reported by the SLA engine; ambiguous cases are not represented as confirmed violations.")
-        else: st.info("Run the SLA calculation to inspect status and rule coverage.")
+            compliant=int((status=="resolved_within_sla").sum()); breached=int((status=="resolved_after_sla").sum()); ambiguous=int((status=="possible_breach_zone").sum()); unmatched=int((status=="no_applicable_rule").sum())
+            actual=(pd.to_numeric(table.get("resolution_hours"),errors="coerce") if "resolution_hours" in table else (table.completed_at-table.registered_at).dt.total_seconds()/3600)
+            eligible=actual.notna() & np.isfinite(actual) & (actual>=0)
+            actual=actual[eligible]
+            k=st.columns(5)
+            for col,(label,value,note) in zip(k,[("Complaints",len(table),"Filtered evaluation rows"),("SLA compliant",compliant,"Resolved within deadline"),("Confirmed breaches",breached,"Resolved after deadline"),("Ambiguous / unmatched",ambiguous+unmatched,"Manual review · excluded from rates"),("Mean actual resolution",f"{actual.mean():.1f} h ({len(actual):,} records)" if len(actual) else "Not available","Completed records only")]):
+                with col: metric(label,f"{value:,}" if isinstance(value,(int,np.integer)) else str(value),note)
+            st.caption("Compliance and breach percentages use resolved records with an applicable rule as denominator; ambiguous/unmatched and open cases are excluded.")
+            denom=compliant+breached
+            st.write(f"SLA compliance: **{compliant/denom:.1%}** · Confirmed breach: **{breached/denom:.1%}** · denominator **{denom:,} resolved, unambiguous records**" if denom else "SLA rates unavailable: no resolved records with an unambiguous applicable rule.")
+            chart=display.value_counts().rename_axis("SLA outcome").reset_index(name="Complaints")
+            render_chart(px.bar(chart,x="Complaints",y="SLA outcome",orientation="h",text="Complaints",color_discrete_sequence=["#2864E8"]).update_traces(textposition="outside",cliponaxis=False))
+            st.subheader("Actual resolution time")
+            if len(actual):
+                left,right=st.columns(2)
+                with left: render_chart(px.histogram(x=actual.clip(upper=actual.quantile(.99)),nbins=30,labels={"x":"Actual hours (display capped at p99)","y":"Complaints"},color_discrete_sequence=["#16A6A1"]))
+                with right:
+                    cat_col="complaint_type" if "complaint_type" in table else None
+                    if cat_col:
+                        by=table.assign(_hours=actual.reindex(table.index)).dropna(subset=["_hours"]).groupby(cat_col)._hours.median().sort_values().tail(10).rename("Median actual hours").rename_axis("Category").reset_index()
+                        render_chart(px.bar(by,x="Median actual hours",y="Category",orientation="h",color_discrete_sequence=["#142B45"]))
+                    else: empty_state("Category labels unavailable for grouped actual duration.")
+            else: empty_state("No valid completed complaint durations are available in the filtered records.")
+            table["sla_display_status"]=display
+            attention=table[table.sla_status.isin(["overdue","possible_breach_zone","approaching_deadline","resolved_after_sla","no_applicable_rule"])].copy()
+            with st.expander(f"Attention queue · {len(attention):,} records",expanded=True):
+                fields=["complaint_id","complaint_date","complaint_time","complaint_type","circle_name","division_name","sub_division_name","section_name","complaint_status","sla_match_status","sla_rule_ids","sla_period_texts","sla_deadline_at","sla_status","sla_notes"]
+                show=[c for c in fields if c in attention]
+                if len(attention): st.dataframe(attention[show],use_container_width=True,hide_index=True)
+                else: empty_state("No complaints in the attention queue for these filters.")
+            with st.expander(f"Ambiguous and unmatched cases · {ambiguous+unmatched:,}"):
+                manual=table[table.sla_status.isin(["possible_breach_zone","no_applicable_rule"])].copy()
+                if len(manual): st.dataframe(manual[[c for c in fields if c in manual]],use_container_width=True,hide_index=True)
+                else: empty_state("No ambiguous or unmatched cases in the filtered evaluation.")
+            st.download_button("Download filtered SLA results",table.to_csv(index=False),"gridintel_sla_results.csv","text/csv")
+        else: empty_state("Compute SLA results to review rule-based outcomes and resolution performance.")
 
 elif page == "Analytics & Reports":
     header("Analytics & reports","Explore historical demand and export the underlying operational records.","ANALYTICS")
