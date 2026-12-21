@@ -1,4 +1,4 @@
-# Consumer Grievance Intelligence System
+# GRIDINTEL — Consumer Grievance Intelligence System
 **Odisha Energy Innovation Hackathon 2027 – Problem 6**
 
 Modular, leakage-safe machine learning pipeline for electricity consumer complaint classification, office routing, emergency-risk detection, resolution-time prediction, SLA monitoring, duplicate/outage-cluster detection, and a control-room dashboard — using strictly intake-time fields.
@@ -8,6 +8,28 @@ Modular, leakage-safe machine learning pipeline for electricity consumer complai
 - **Phase 2** — 51-experiment benchmark: feature ablation, 7-class complaint model, 3-strategy office routing, binary emergency detection (`run_phase2.py`).
 - **Phase 3** — resolution-time regression, response-time-rule SLA engine, duplicate & outage-cluster detection, Streamlit dashboard (`run_phase3.py`, `app/streamlit_app.py`).
 - **Phase 4** — final technical validation, datetime-unit bug fix (`timestamps_to_unix_seconds` in `src/preprocessing.py`), causal feature regeneration, retraining & promotion of complaint classifier (`XGBoost`, val Macro-F1 `0.4525`, Acc `0.6896`), office router (`LightGBM Cal`, val Macro-F1 `0.7445`, Acc `0.9849`), and emergency detector (`CatBoost`, val PR-AUC `0.1877`, ROC-AUC `0.9360`), 36/36 regression tests passing, `models/model_manifest.json`, and `reports/phase4/FINAL_TECHNICAL_VALIDATION_REPORT.md`.
+
+## GRIDINTEL application
+
+The Streamlit application now uses a light enterprise operations theme, a persistent session-state sidebar and six workspaces:
+
+1. **Overview** — complaint trends, category and source mix, office workload and recent records.
+2. **Complaint Management** — intake-only single prediction and validated CSV batch scoring with downloadable predictions.
+3. **AI Intelligence** — active manifest metadata, validation metrics, confusion matrices and emergency human-review guidance.
+4. **Outage & Emergency Monitoring** — on-demand emergency scoring and outage-cluster candidate review.
+5. **SLA & Resolution Tracking** — rule-engine statuses and explicit ambiguous mapping review.
+6. **Analytics & Reports** — filtered historical analysis and CSV export.
+
+The UI calls the existing `src.inference`, SLA and outage modules. Predictions, candidates and confirmed SLA outcomes are labeled by evidence type; unavailable source values display as N/A or an explanatory empty state. No geographic points are inferred where coordinates are absent. The app uses Inter typography, navy/blue utility styling, responsive Streamlit columns and Plotly charts.
+
+Install and launch:
+
+```powershell
+pip install -r requirements.txt streamlit plotly
+python -m streamlit run app/streamlit_app.py
+```
+
+Use `python -m pytest -v` to run the existing regression suite. Batch CSVs must include intake columns: `source`, `complaint_date`, `complaint_time`, `circle_name`, `division_name`, `sub_division_name`, `section_name`, `segment_rural_urban`, and `category`. The export contains available predictions (`pred_complaint_type`, `pred_office`, optional `pred_resolution_hours`) and preserves `complaint_id` when supplied.
 
 ## Environment note (Windows Application Control)
 This machine's Application Control policy blocks several scikit-learn native binaries (`_cython_blas`, `_quad_tree`, `_cd_fast`, ...). Consequently `sklearn.metrics`, `sklearn.ensemble`, `sklearn.tree`, `sklearn.linear_model` and `sklearn.model_selection` cannot be imported. The project works around this:
