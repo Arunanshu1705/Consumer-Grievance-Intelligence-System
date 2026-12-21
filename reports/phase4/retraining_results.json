@@ -1,0 +1,626 @@
+{
+  "complaint_classification": {
+    "winner": "xgboost__tempered_sqrt",
+    "catboost_status": "timed_out_or_exceeded_memory_budget_on_7.4gb_ram",
+    "candidates": {
+      "xgboost__tempered_sqrt": {
+        "task": "complaint_type",
+        "model": "xgboost_phase4",
+        "n_samples": 91685,
+        "accuracy": 0.6896002617658287,
+        "macro_f1": 0.4524731780646147,
+        "weighted_f1": 0.6678987519519188,
+        "macro_precision": 0.4787488214213026,
+        "macro_recall": 0.4455131312066996,
+        "weighted_precision": 0.6587294113887162,
+        "weighted_recall": 0.6896002617658287,
+        "per_class": {
+          "Billing Matters": {
+            "precision": 0.3914,
+            "recall": 0.3084,
+            "f1": 0.345,
+            "support": 736
+          },
+          "Emergency": {
+            "precision": 0.2109,
+            "recall": 0.2578,
+            "f1": 0.232,
+            "support": 225
+          },
+          "Meter Management": {
+            "precision": 0.8967,
+            "recall": 0.9202,
+            "f1": 0.9083,
+            "support": 5225
+          },
+          "Meter Reading": {
+            "precision": 0.2727,
+            "recall": 0.1818,
+            "f1": 0.2182,
+            "support": 99
+          },
+          "No Power Supply-Area": {
+            "precision": 0.5146,
+            "recall": 0.4949,
+            "f1": 0.5046,
+            "support": 22094
+          },
+          "No Power Supply-Individual": {
+            "precision": 0.7569,
+            "recall": 0.8478,
+            "f1": 0.7998,
+            "support": 54535
+          },
+          "Supply Issues": {
+            "precision": 0.3081,
+            "recall": 0.1076,
+            "f1": 0.1595,
+            "support": 8771
+          }
+        },
+        "emergency_recall": 0.2578,
+        "emergency_precision": 0.2109,
+        "emergency_f1": 0.232,
+        "labels": [
+          "Billing Matters",
+          "Emergency",
+          "Meter Management",
+          "Meter Reading",
+          "No Power Supply-Area",
+          "No Power Supply-Individual",
+          "Supply Issues"
+        ],
+        "confusion_matrix": [
+          [
+            227,
+            1,
+            453,
+            7,
+            9,
+            35,
+            4
+          ],
+          [
+            0,
+            58,
+            0,
+            0,
+            16,
+            134,
+            17
+          ],
+          [
+            215,
+            1,
+            4808,
+            7,
+            48,
+            143,
+            3
+          ],
+          [
+            1,
+            0,
+            13,
+            18,
+            3,
+            63,
+            1
+          ],
+          [
+            69,
+            33,
+            30,
+            6,
+            10935,
+            9964,
+            1057
+          ],
+          [
+            51,
+            160,
+            49,
+            26,
+            6975,
+            46236,
+            1038
+          ],
+          [
+            17,
+            22,
+            9,
+            2,
+            3265,
+            4512,
+            944
+          ]
+        ],
+        "classification_report_text": "                       precision    recall  f1-score   support\n           Billing Matters    0.3914    0.3084    0.3450       736\n                 Emergency    0.2109    0.2578    0.2320       225\n          Meter Management    0.8967    0.9202    0.9083      5225\n             Meter Reading    0.2727    0.1818    0.2182        99\n      No Power Supply-Area    0.5146    0.4949    0.5046     22094\nNo Power Supply-Individual    0.7569    0.8478    0.7998     54535\n             Supply Issues    0.3081    0.1076    0.1595      8771\n                  accuracy              0.6896          \n                 macro avg    0.4787    0.4455    0.4525     91685\n              weighted avg    0.6587    0.6896    0.6679     91685\n",
+        "fit_seconds": 658.1,
+        "predict_seconds": 4.89
+      }
+    }
+  },
+  "office_routing": {
+    "winner": "office_direct_lightgbm_cal",
+    "best_by_macro_f1_in_sweep": "office_direct_xgboost",
+    "lightgbm_raw_metrics": {
+      "task": "office_that_resolved_it",
+      "model": "office_direct_lightgbm_raw",
+      "n_samples": 91685,
+      "accuracy": 0.9888422315536892,
+      "macro_f1": 0.7320030869971945,
+      "weighted_f1": 0.9867043557471702,
+      "macro_precision": 0.8269899743308944,
+      "macro_recall": 0.7083263384731254,
+      "weighted_precision": 0.9865750372249282,
+      "weighted_recall": 0.9888422315536892,
+      "per_class": {
+        "Billing Group": {
+          "precision": 0.5885,
+          "recall": 0.1832,
+          "f1": 0.2795,
+          "support": 835
+        },
+        "Meter Management Group": {
+          "precision": 0.8966,
+          "recall": 0.9422,
+          "f1": 0.9188,
+          "support": 5225
+        },
+        "Section Office": {
+          "precision": 0.996,
+          "recall": 0.9995,
+          "f1": 0.9977,
+          "support": 85625
+        }
+      },
+      "labels": [
+        "Billing Group",
+        "Meter Management Group",
+        "Section Office"
+      ],
+      "confusion_matrix": [
+        [
+          153,
+          549,
+          133
+        ],
+        [
+          87,
+          4923,
+          215
+        ],
+        [
+          20,
+          19,
+          85586
+        ]
+      ],
+      "classification_report_text": "                       precision    recall  f1-score   support\n         Billing Group    0.5885    0.1832    0.2795       835\nMeter Management Group    0.8966    0.9422    0.9188      5225\n        Section Office    0.9960    0.9995    0.9977     85625\n              accuracy              0.9888          \n             macro avg    0.8270    0.7083    0.7320     91685\n          weighted avg    0.9866    0.9888    0.9867     91685\n"
+    },
+    "candidates": {
+      "office_direct_lightgbm_cal": {
+        "task": "office_that_resolved_it",
+        "model": "office_direct_lightgbm_cal",
+        "n_samples": 91685,
+        "accuracy": 0.9848612095762665,
+        "macro_f1": 0.7444686339071294,
+        "weighted_f1": 0.9848393140349141,
+        "macro_precision": 0.743529268823691,
+        "macro_recall": 0.7454646894385712,
+        "weighted_precision": 0.9848239497776232,
+        "weighted_recall": 0.9848612095762665,
+        "per_class": {
+          "Billing Group": {
+            "precision": 0.3374,
+            "recall": 0.3305,
+            "f1": 0.3339,
+            "support": 835
+          },
+          "Meter Management Group": {
+            "precision": 0.8967,
+            "recall": 0.91,
+            "f1": 0.9033,
+            "support": 5225
+          },
+          "Section Office": {
+            "precision": 0.9965,
+            "recall": 0.9958,
+            "f1": 0.9962,
+            "support": 85625
+          }
+        },
+        "labels": [
+          "Billing Group",
+          "Meter Management Group",
+          "Section Office"
+        ],
+        "confusion_matrix": [
+          [
+            276,
+            448,
+            111
+          ],
+          [
+            283,
+            4755,
+            187
+          ],
+          [
+            259,
+            100,
+            85266
+          ]
+        ],
+        "classification_report_text": "                       precision    recall  f1-score   support\n         Billing Group    0.3374    0.3305    0.3339       835\nMeter Management Group    0.8967    0.9100    0.9033      5225\n        Section Office    0.9965    0.9958    0.9962     85625\n              accuracy              0.9849          \n             macro avg    0.7435    0.7455    0.7445     91685\n          weighted avg    0.9848    0.9849    0.9848     91685\n",
+        "fit_seconds": 478.33,
+        "predict_seconds": 4.84,
+        "multipliers": {
+          "Billing Group": 3.5997,
+          "Meter Management Group": 1.4314,
+          "Section Office": 0.1941
+        }
+      },
+      "office_direct_xgboost": {
+        "task": "office_that_resolved_it",
+        "model": "office_direct_xgboost",
+        "n_samples": 91685,
+        "accuracy": 0.9871189398483939,
+        "macro_f1": 0.7532550999824964,
+        "weighted_f1": 0.9863426561582649,
+        "macro_precision": 0.7735595278033717,
+        "macro_recall": 0.7392270082403559,
+        "weighted_precision": 0.9857432427126581,
+        "weighted_recall": 0.9871189398483939,
+        "per_class": {
+          "Billing Group": {
+            "precision": 0.4222,
+            "recall": 0.3054,
+            "f1": 0.3544,
+            "support": 835
+          },
+          "Meter Management Group": {
+            "precision": 0.9022,
+            "recall": 0.9141,
+            "f1": 0.9081,
+            "support": 5225
+          },
+          "Section Office": {
+            "precision": 0.9963,
+            "recall": 0.9982,
+            "f1": 0.9973,
+            "support": 85625
+          }
+        },
+        "labels": [
+          "Billing Group",
+          "Meter Management Group",
+          "Section Office"
+        ],
+        "confusion_matrix": [
+          [
+            255,
+            459,
+            121
+          ],
+          [
+            256,
+            4776,
+            193
+          ],
+          [
+            93,
+            59,
+            85473
+          ]
+        ],
+        "classification_report_text": "                       precision    recall  f1-score   support\n         Billing Group    0.4222    0.3054    0.3544       835\nMeter Management Group    0.9022    0.9141    0.9081      5225\n        Section Office    0.9963    0.9982    0.9973     85625\n              accuracy              0.9871          \n             macro avg    0.7736    0.7392    0.7533     91685\n          weighted avg    0.9857    0.9871    0.9863     91685\n",
+        "fit_seconds": 195.0,
+        "predict_seconds": 1.77
+      }
+    }
+  },
+  "emergency_detection": {
+    "winner": "emergency_catboost__unweighted",
+    "peak_traced_memory_mb": 789.02,
+    "candidates": {
+      "emergency_catboost__unweighted": {
+        "task": "emergency_binary",
+        "model": "emergency_catboost_phase4",
+        "feature_config": "v3_past_volume_fixed_ts",
+        "imbalance_strategy": "unweighted_tail_th0.200",
+        "n_samples": 91685,
+        "positives": 225,
+        "threshold": 0.2,
+        "pr_auc": 0.18766469817346243,
+        "roc_auc": 0.9360042277133902,
+        "emergency_precision": 0.4580152671755725,
+        "emergency_recall": 0.26666666666666666,
+        "emergency_f1": 0.33707865168539325,
+        "predicted_positive": 131,
+        "confusion_matrix": [
+          [
+            91389,
+            71
+          ],
+          [
+            165,
+            60
+          ]
+        ],
+        "threshold_sweep": [
+          {
+            "threshold": 0.01,
+            "precision": 0.0406,
+            "recall": 0.5422,
+            "f1": 0.0756,
+            "predicted_positive": 3004,
+            "true_positive": 122,
+            "false_positive": 2882
+          },
+          {
+            "threshold": 0.02,
+            "precision": 0.1914,
+            "recall": 0.3956,
+            "f1": 0.258,
+            "predicted_positive": 465,
+            "true_positive": 89,
+            "false_positive": 376
+          },
+          {
+            "threshold": 0.05,
+            "precision": 0.3274,
+            "recall": 0.3289,
+            "f1": 0.3282,
+            "predicted_positive": 226,
+            "true_positive": 74,
+            "false_positive": 152
+          },
+          {
+            "threshold": 0.1,
+            "precision": 0.4295,
+            "recall": 0.2978,
+            "f1": 0.3517,
+            "predicted_positive": 156,
+            "true_positive": 67,
+            "false_positive": 89
+          },
+          {
+            "threshold": 0.15,
+            "precision": 0.4532,
+            "recall": 0.28,
+            "f1": 0.3462,
+            "predicted_positive": 139,
+            "true_positive": 63,
+            "false_positive": 76
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.458,
+            "recall": 0.2667,
+            "f1": 0.3371,
+            "predicted_positive": 131,
+            "true_positive": 60,
+            "false_positive": 71
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.4157,
+            "recall": 0.1644,
+            "f1": 0.2357,
+            "predicted_positive": 89,
+            "true_positive": 37,
+            "false_positive": 52
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.4151,
+            "recall": 0.0978,
+            "f1": 0.1583,
+            "predicted_positive": 53,
+            "true_positive": 22,
+            "false_positive": 31
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.45,
+            "recall": 0.04,
+            "f1": 0.0735,
+            "predicted_positive": 20,
+            "true_positive": 9,
+            "false_positive": 11
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.6,
+            "recall": 0.0133,
+            "f1": 0.0261,
+            "predicted_positive": 5,
+            "true_positive": 3,
+            "false_positive": 2
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "predicted_positive": 0,
+            "true_positive": 0,
+            "false_positive": 0
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "predicted_positive": 0,
+            "true_positive": 0,
+            "false_positive": 0
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "predicted_positive": 0,
+            "true_positive": 0,
+            "false_positive": 0
+          }
+        ],
+        "fit_seconds": 2369.08,
+        "predict_seconds": 7.22,
+        "train_tail_f1": 0.3256,
+        "val_base_rate": 0.002454
+      },
+      "emergency_xgboost__unweighted": {
+        "task": "emergency_binary",
+        "model": "emergency_xgboost_phase4",
+        "feature_config": "v3_past_volume_fixed_ts",
+        "imbalance_strategy": "unweighted_tail_th0.270",
+        "n_samples": 91685,
+        "positives": 225,
+        "threshold": 0.27,
+        "pr_auc": 0.1438037948089565,
+        "roc_auc": 0.9212810457516339,
+        "emergency_precision": 0.4375,
+        "emergency_recall": 0.15555555555555556,
+        "emergency_f1": 0.2295081967213115,
+        "predicted_positive": 80,
+        "confusion_matrix": [
+          [
+            91415,
+            45
+          ],
+          [
+            190,
+            35
+          ]
+        ],
+        "threshold_sweep": [
+          {
+            "threshold": 0.01,
+            "precision": 0.0364,
+            "recall": 0.5733,
+            "f1": 0.0684,
+            "predicted_positive": 3548,
+            "true_positive": 129,
+            "false_positive": 3419
+          },
+          {
+            "threshold": 0.02,
+            "precision": 0.0551,
+            "recall": 0.4622,
+            "f1": 0.0984,
+            "predicted_positive": 1889,
+            "true_positive": 104,
+            "false_positive": 1785
+          },
+          {
+            "threshold": 0.05,
+            "precision": 0.1313,
+            "recall": 0.3467,
+            "f1": 0.1905,
+            "predicted_positive": 594,
+            "true_positive": 78,
+            "false_positive": 516
+          },
+          {
+            "threshold": 0.1,
+            "precision": 0.2217,
+            "recall": 0.2267,
+            "f1": 0.2242,
+            "predicted_positive": 230,
+            "true_positive": 51,
+            "false_positive": 179
+          },
+          {
+            "threshold": 0.15,
+            "precision": 0.3077,
+            "recall": 0.1956,
+            "f1": 0.2391,
+            "predicted_positive": 143,
+            "true_positive": 44,
+            "false_positive": 99
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.4082,
+            "recall": 0.1778,
+            "f1": 0.2477,
+            "predicted_positive": 98,
+            "true_positive": 40,
+            "false_positive": 58
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.4714,
+            "recall": 0.1467,
+            "f1": 0.2237,
+            "predicted_positive": 70,
+            "true_positive": 33,
+            "false_positive": 37
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.449,
+            "recall": 0.0978,
+            "f1": 0.1606,
+            "predicted_positive": 49,
+            "true_positive": 22,
+            "false_positive": 27
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.4444,
+            "recall": 0.0711,
+            "f1": 0.1226,
+            "predicted_positive": 36,
+            "true_positive": 16,
+            "false_positive": 20
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.5789,
+            "recall": 0.0489,
+            "f1": 0.0902,
+            "predicted_positive": 19,
+            "true_positive": 11,
+            "false_positive": 8
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.5,
+            "recall": 0.0222,
+            "f1": 0.0426,
+            "predicted_positive": 10,
+            "true_positive": 5,
+            "false_positive": 5
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.5714,
+            "recall": 0.0178,
+            "f1": 0.0345,
+            "predicted_positive": 7,
+            "true_positive": 4,
+            "false_positive": 3
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.5,
+            "recall": 0.0044,
+            "f1": 0.0088,
+            "predicted_positive": 2,
+            "true_positive": 1,
+            "false_positive": 1
+          }
+        ],
+        "fit_seconds": 112.53,
+        "predict_seconds": 0.54,
+        "train_tail_f1": 0.2741,
+        "val_base_rate": 0.002454
+      }
+    }
+  }
+}

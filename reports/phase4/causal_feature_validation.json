@@ -1,0 +1,16 @@
+{
+  "negative_count_rows": 0,
+  "gap_below_minus1_rows": 0,
+  "monotonic_15m_le_1h": true,
+  "monotonic_1h_le_6h": true,
+  "monotonic_6h_le_24h": true,
+  "same_source_le_section_1h": true,
+  "train_prev_1h_section_mean": 2.7361,
+  "val_prev_1h_section_mean": 1.2452,
+  "train_prev_24h_section_mean": 26.541,
+  "val_prev_24h_section_mean": 9.7202,
+  "train_prev_1h_section_median": 1.0,
+  "val_prev_1h_section_median": 0.0,
+  "train_prev_1h_section_p95": 11.0,
+  "val_prev_1h_section_p95": 5.0
+}

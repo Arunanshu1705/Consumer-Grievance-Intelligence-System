@@ -1,0 +1,139 @@
+{
+  "model_name": "catboost",
+  "target_transform": "log1p",
+  "forbidden_columns_in_features": [],
+  "train_target_audit": {
+    "split": "train",
+    "rows_total": 742132,
+    "missing_registration_or_completion_ts": 61,
+    "missing_resolution_hours": 61,
+    "negative_resolution_hours_dropped": 80,
+    "zero_resolution_hours": 0,
+    "rows_used": 741991,
+    "duration_hours": {
+      "min": 0.0039,
+      "p50": 24.9572,
+      "p90": 743.9061,
+      "p95": 1193.6504,
+      "p99": 2456.7395,
+      "max": 12174.9561
+    },
+    "cleaning_decisions": [
+      "Dropped rows with missing/invalid registration or completion timestamps.",
+      "Dropped rows with negative resolution durations (completion before registration).",
+      "Kept zero-duration rows (same-minute resolution).",
+      "No upper cap applied: target is modelled as log1p(hours) to absorb the heavy right tail."
+    ]
+  },
+  "val_target_audit": {
+    "split": "val",
+    "rows_total": 91685,
+    "missing_registration_or_completion_ts": 72,
+    "missing_resolution_hours": 72,
+    "negative_resolution_hours_dropped": 11,
+    "zero_resolution_hours": 0,
+    "rows_used": 91602,
+    "duration_hours": {
+      "min": 0.0078,
+      "p50": 25.3754,
+      "p90": 340.8014,
+      "p95": 601.4638,
+      "p99": 1368.9185,
+      "max": 8053.1633
+    },
+    "cleaning_decisions": [
+      "Dropped rows with missing/invalid registration or completion timestamps.",
+      "Dropped rows with negative resolution durations (completion before registration).",
+      "Kept zero-duration rows (same-minute resolution).",
+      "No upper cap applied: target is modelled as log1p(hours) to absorb the heavy right tail."
+    ]
+  },
+  "phase3_reported_val_metrics": {
+    "mae_hours": 109.8582,
+    "median_ae_hours": 23.1361,
+    "rmse_hours": 385.1662,
+    "r2": 0.1995
+  },
+  "phase4_corrected_feature_val_metrics": {
+    "mae_hours": 117.6425,
+    "median_ae_hours": 35.3452,
+    "rmse_hours": 380.9659,
+    "r2": 0.2169,
+    "min_pred_hours": 0.6009,
+    "any_negative_pred": false
+  },
+  "val_metrics_by_complaint_type": {
+    "Billing Matters": {
+      "n": 736,
+      "mae_hours": 1754.8938,
+      "median_ae_hours": 563.7113,
+      "rmse_hours": 2622.922
+    },
+    "Emergency": {
+      "n": 225,
+      "mae_hours": 53.2435,
+      "median_ae_hours": 38.0936,
+      "rmse_hours": 73.0901
+    },
+    "Meter Management": {
+      "n": 5153,
+      "mae_hours": 631.0535,
+      "median_ae_hours": 363.8128,
+      "rmse_hours": 1119.9974
+    },
+    "Meter Reading": {
+      "n": 99,
+      "mae_hours": 179.401,
+      "median_ae_hours": 84.5274,
+      "rmse_hours": 364.7067
+    },
+    "No Power Supply-Area": {
+      "n": 22092,
+      "mae_hours": 50.9636,
+      "median_ae_hours": 33.6383,
+      "rmse_hours": 79.5103
+    },
+    "No Power Supply-Individual": {
+      "n": 54526,
+      "mae_hours": 42.4063,
+      "median_ae_hours": 24.4648,
+      "rmse_hours": 69.8005
+    },
+    "Supply Issues": {
+      "n": 8771,
+      "mae_hours": 315.2424,
+      "median_ae_hours": 295.8592,
+      "rmse_hours": 391.9728
+    }
+  },
+  "val_metrics_by_duration_bucket": {
+    "short_lt_24h": {
+      "n": 43946,
+      "actual_median_h": 5.4536,
+      "pred_median_h": 25.2342,
+      "mae_hours": 34.7783,
+      "median_ae_hours": 17.4357,
+      "rmse_hours": 63.5419
+    },
+    "medium_24h_to_168h": {
+      "n": 32937,
+      "actual_median_h": 51.0697,
+      "pred_median_h": 73.5756,
+      "mae_hours": 58.4143,
+      "median_ae_hours": 35.2655,
+      "rmse_hours": 117.8586
+    },
+    "long_gt_168h": {
+      "n": 14719,
+      "actual_median_h": 430.2567,
+      "pred_median_h": 105.0938,
+      "mae_hours": 497.5831,
+      "median_ae_hours": 319.06,
+      "rmse_hours": 927.4119
+    }
+  },
+  "notes": [
+    "Existing best_resolution_regressor.joblib was trained on legacy v3_past_volume features; evaluated here on corrected v3_past_volume features.",
+    "Target construction excludes missing/invalid timestamps and negative durations (completion before registration); extreme long durations are retained and modeled via log1p."
+  ]
+}

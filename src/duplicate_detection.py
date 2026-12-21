@@ -30,7 +30,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import REPORTS_DIR
-from src.preprocessing import combine_date_time
+from src.preprocessing import combine_date_time, timestamps_to_unix_seconds
 
 logger = logging.getLogger(__name__)
 
@@ -109,10 +109,7 @@ def detect_probable_duplicates(
     work = df.copy()
     work["_registered_at"] = combine_date_time(work["complaint_date"], work["complaint_time"])
     work = work[work["_registered_at"].notna()].sort_values("_registered_at").reset_index(drop=True)
-    # True epoch seconds (datetime64[us] -> //1e9 would yield milliseconds!)
-    work["_ts_seconds"] = (
-        work["_registered_at"] - pd.Timestamp("1970-01-01")
-    ).dt.total_seconds()
+    work["_ts_seconds"] = timestamps_to_unix_seconds(work["_registered_at"])
     work["_block_key"] = build_block_keys(work, cfg)
     if id_col not in work.columns:
         work[id_col] = [f"row_{i}" for i in range(len(work))]

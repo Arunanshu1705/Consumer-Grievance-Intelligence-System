@@ -1,0 +1,60 @@
+{
+  "phase": 4,
+  "project": "Consumer Grievance Intelligence System (Odisha Energy Innovation Hackathon 2027 - PS 06)",
+  "git_branch": "main",
+  "git_commit_baseline": "12fdf9847a0437f9100012e13b05ef5355775f14",
+  "datetime_bug_fixed": true,
+  "datetime_root_cause": "combine_date_time returned datetime64[us]; .astype('int64') // 10**9 produced kiloseconds (1 unit = 1000s), making w=3600 equal 1000 hours (41.67 days) and gap/60 equal 1/1000 of actual minutes.",
+  "models_retrained": [
+    "complaint_type_classifier (XGBoost tempered_sqrt)",
+    "office_router (LightGBM direct calibrated)",
+    "emergency_detector (CatBoost unweighted, th=0.200)"
+  ],
+  "resolution_regressor_status": "AUDITED_RETAINED (CatBoost log1p, evaluated on corrected features: MAE=117.64h, MdAE=35.35h, RMSE=380.97h, R2=0.2169)",
+  "validation_metrics": {
+    "complaint_classification": {
+      "previous_p2_catboost": {"macro_f1": 0.4611, "accuracy": 0.6777},
+      "previous_p3_xgboost": {"macro_f1": 0.4493, "accuracy": 0.6761},
+      "phase4_xgboost": {"macro_f1": 0.4525, "weighted_f1": 0.6679, "accuracy": 0.6896, "emergency_f1": 0.2320}
+    },
+    "office_routing": {
+      "previous_p2_lgbm_cal": {"macro_f1": 0.7545, "accuracy": 0.9861},
+      "phase4_lgbm_cal_promoted": {"macro_f1": 0.7445, "weighted_f1": 0.9848, "accuracy": 0.9849},
+      "phase4_xgboost_comparison": {"macro_f1": 0.7533, "weighted_f1": 0.9863, "accuracy": 0.9871}
+    },
+    "emergency_detection": {
+      "previous_p2_catboost": {"pr_auc": 0.2091, "roc_auc": 0.9410, "precision": 0.5126, "recall": 0.2711, "f1": 0.3547, "threshold": 0.19},
+      "phase4_catboost_promoted": {"pr_auc": 0.1877, "roc_auc": 0.9360, "precision": 0.4580, "recall": 0.2667, "f1": 0.3371, "threshold": 0.200},
+      "phase4_xgboost": {"pr_auc": 0.1438, "roc_auc": 0.9213, "precision": 0.4375, "recall": 0.1556, "f1": 0.2295, "threshold": 0.270}
+    },
+    "resolution_time": {
+      "previous_p3_catboost": {"mae_hours": 109.8582, "median_ae_hours": 23.1361, "rmse_hours": 385.1662, "r2": 0.1995},
+      "phase4_audited_on_corrected_features": {"mae_hours": 117.6425, "median_ae_hours": 35.3452, "rmse_hours": 380.9659, "r2": 0.2169}
+    }
+  },
+  "automated_tests": {
+    "total_collected": 36,
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 216
+  },
+  "dashboard_validation": {
+    "app_test_initial_render_passed": true,
+    "app_test_tabs": 5,
+    "app_test_single_complaint_prediction_passed": true,
+    "sandbox_port_bind_note": "Direct localhost port binding in sandbox timed out due to sandbox network restrictions; verified in-process via streamlit.testing.v1.AppTest."
+  },
+  "readiness_assessment": {
+    "datetime_and_causal_features": "PASS",
+    "complaint_classification": "PASS WITH LIMITATIONS",
+    "office_routing": "PASS WITH LIMITATIONS",
+    "emergency_detection": "PASS WITH LIMITATIONS",
+    "resolution_time_regression": "PASS WITH LIMITATIONS",
+    "sla_monitoring": "PASS WITH LIMITATIONS",
+    "duplicate_detection": "PASS WITH LIMITATIONS",
+    "outage_detection": "PASS WITH LIMITATIONS",
+    "inference_pipeline": "PASS",
+    "streamlit_dashboard": "PASS WITH LIMITATIONS"
+  }
+}

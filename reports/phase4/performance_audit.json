@@ -1,0 +1,20 @@
+{
+  "model_and_index_load_seconds": 1.199,
+  "single_row_e2e_latency_ms": 1030.23,
+  "batch_100_rows_e2e_latency_ms": 1148.49,
+  "model_sizes_mb": {
+    "best_complaint_classifier.joblib": 11.614,
+    "best_emergency_detector.joblib": 2.209,
+    "best_office_router.joblib": 3.361,
+    "best_resolution_regressor.joblib": 6.656,
+    "inference_assets.joblib": 0.018,
+    "past_volume_index.joblib": 43.986
+  },
+  "sample1_outputs": {
+    "complaint_type": "No Power Supply-Area",
+    "office": "Section Office",
+    "emergency_prob": 0.0001,
+    "emergency_flag": false,
+    "resolution_hours_pred": 88.73
+  }
+}

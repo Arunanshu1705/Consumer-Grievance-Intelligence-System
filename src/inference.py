@@ -35,7 +35,7 @@ from src.feature_engineering import (
     build_intake_features_v2,
     get_feature_columns,
 )
-from src.preprocessing import combine_date_time, select_intake_features
+from src.preprocessing import combine_date_time, timestamps_to_unix_seconds, select_intake_features
 
 logger = logging.getLogger(__name__)
 
@@ -72,14 +72,16 @@ class PastVolumeIndex:
     """Sorted per-key timestamp arrays for O(log n) causal window counts."""
 
     def __init__(self, feat: pd.DataFrame, ts_seconds: np.ndarray):
-        self.ts = ts_seconds
+        ts_arr = np.asarray(ts_seconds, dtype=np.float64)
+        valid_mask = np.isfinite(ts_arr)
+        self.ts = ts_arr[valid_mask]
         self.maps: dict[str, dict[str, np.ndarray]] = {}
-        keys = _key_series(feat)
+        keys = _key_series(feat.loc[valid_mask])
         for name, s in keys.items():
             codes, uniques = pd.factorize(s, sort=False)
             self.maps[name] = {}
-            order = np.argsort(ts_seconds, kind="mergesort")
-            t_sorted = ts_seconds[order]
+            order = np.argsort(self.ts, kind="mergesort")
+            t_sorted = self.ts[order]
             c_sorted = codes[order]
             # boundaries per code
             for code, uniq in enumerate(uniques):
@@ -88,15 +90,8 @@ class PastVolumeIndex:
 
     @classmethod
     def build(cls, history_feat: pd.DataFrame, history_raw: pd.DataFrame) -> "PastVolumeIndex":
-        # NOTE: keeps the legacy //1e9 scaling used by feature_engineering —
-        # combine_date_time yields datetime64[us], so these are milliseconds.
-        # Phase-2/3 models were trained on exactly this scaling, so inference
-        # MUST reproduce it (windows are effectively 1000x shorter than named).
-        ts = (
+        ts = timestamps_to_unix_seconds(
             combine_date_time(history_raw["complaint_date"], history_raw["complaint_time"])
-            .astype("int64")
-            .to_numpy()
-            // 10**9
         )
         return cls(history_feat, ts)
 
@@ -122,7 +117,7 @@ class PastVolumeIndex:
                 times = self.maps_lookup(colmap["_map"], str(uniq))
                 if times is None or len(times) == 0:
                     continue
-                idx = np.flatnonzero(codes == code)
+                idx = np.flatnonzero((codes == code) & np.isfinite(ts))
                 q = ts[idx]
                 order = np.argsort(q, kind="mergesort")
                 qs = q[order]
@@ -218,6 +213,8 @@ class PastVolumeIndex:
 
         for j in range(n):
             t = float(ts_s[j])
+            if not np.isfinite(t):
+                continue
 
             def _cnt(name: str, key: str, w: int) -> float:
                 base = self.maps.get(name, {}).get(key)
@@ -287,12 +284,8 @@ class PastVolumeIndex:
 
 
 def _ts_seconds(df: pd.DataFrame) -> np.ndarray:
-    # Legacy //1e9 scaling (milliseconds) — must match feature_engineering exactly.
-    return (
+    return timestamps_to_unix_seconds(
         combine_date_time(df["complaint_date"], df["complaint_time"])
-        .astype("int64")
-        .to_numpy()
-        // 10**9
     )
 
 

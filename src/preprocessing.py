@@ -53,6 +53,47 @@ def combine_date_time(date_series: pd.Series, time_series: pd.Series) -> pd.Seri
     return pd.to_datetime(combined, format="%Y-%m-%d %H:%M:%S", errors="coerce")
 
 
+def timestamps_to_unix_seconds(values: pd.Series | pd.DatetimeIndex | Any) -> np.ndarray:
+    """Convert timestamps of any datetime resolution (s, ms, us, ns) to Unix seconds.
+
+    Timezone convention:
+    - Timezone-aware timestamps are converted to UTC before stripping timezone info.
+    - Timezone-naive timestamps (such as DISCOM local wall-clock registration times)
+      are measured relative to naive ``1970-01-01 00:00:00`` without applying an
+      implicit host-timezone offset.
+    - Missing, invalid, or ``NaT`` values yield ``np.nan`` in a ``float64`` array.
+    """
+    if isinstance(values, pd.Series):
+        s = values
+    else:
+        s = pd.Series(values)
+
+    if len(s) == 0:
+        return np.empty(0, dtype=np.float64)
+
+    if isinstance(s.dtype, pd.DatetimeTZDtype):
+        s_naive = s.dt.tz_convert("UTC").dt.tz_localize(None)
+    elif pd.api.types.is_datetime64_any_dtype(s.dtype):
+        s_naive = s
+    elif s.dtype == object and any(
+        getattr(v, "tzinfo", None) is not None for v in s if pd.notna(v)
+    ):
+        parsed_utc = pd.to_datetime(s, errors="coerce", utc=True)
+        s_naive = parsed_utc.dt.tz_localize(None)
+    else:
+        parsed = pd.to_datetime(s, errors="coerce")
+        if isinstance(parsed.dtype, pd.DatetimeTZDtype):
+            s_naive = parsed.dt.tz_convert("UTC").dt.tz_localize(None)
+        elif pd.api.types.is_datetime64_any_dtype(parsed.dtype):
+            s_naive = parsed
+        else:
+            # Mixed-timezone string or heterogeneous object inputs
+            parsed_utc = pd.to_datetime(s, errors="coerce", utc=True)
+            s_naive = parsed_utc.dt.tz_localize(None)
+
+    return (s_naive - pd.Timestamp("1970-01-01")).dt.total_seconds().to_numpy(dtype=np.float64)
+
+
 def compute_resolution_hours(df: pd.DataFrame) -> pd.Series:
     """Derive resolution duration in hours (training/validation analysis ONLY).
 

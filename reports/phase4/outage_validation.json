@@ -1,0 +1,300 @@
+{
+  "synthetic_tests": {
+    "total_bins_returned": 6,
+    "burst_section_z_or_mad_flagged": true,
+    "high_baseline_section_z_flagged": false,
+    "high_baseline_section_mad_flagged": false
+  },
+  "validation_data": {
+    "geo_levels": {
+      "section_name": {
+        "rule_threshold_count_per_bin": 18,
+        "alerts_total_all_history": 4044,
+        "alerts_in_val_window": 156,
+        "method_breakdown": {
+          "rule_only": 13,
+          "multi_method": 143
+        },
+        "top_alerts_val": [
+          {
+            "geo_value": "Bantla",
+            "bin_start": "2025-12-01 06:00:00",
+            "no_power_supply_count": 8,
+            "baseline_mean": 0.25,
+            "z_score": 8.306,
+            "mad_z_score": 16.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "IRC NAYAPALLI",
+            "bin_start": "2025-12-02 14:00:00",
+            "no_power_supply_count": 9,
+            "baseline_mean": 0.75,
+            "z_score": 6.207,
+            "mad_z_score": 6.848,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "CS PUR 1",
+            "bin_start": "2025-12-02 15:00:00",
+            "no_power_supply_count": 13,
+            "baseline_mean": 0.5,
+            "z_score": 9.151,
+            "mad_z_score": 26.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "KORUA",
+            "bin_start": "2025-12-02 18:00:00",
+            "no_power_supply_count": 11,
+            "baseline_mean": 0.25,
+            "z_score": 11.522,
+            "mad_z_score": 22.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "VSS NAGAR",
+            "bin_start": "2025-12-02 21:00:00",
+            "no_power_supply_count": 15,
+            "baseline_mean": 0.25,
+            "z_score": 15.809,
+            "mad_z_score": 30.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "CS PUR 2",
+            "bin_start": "2025-12-03 08:00:00",
+            "no_power_supply_count": 12,
+            "baseline_mean": 0.75,
+            "z_score": 6.253,
+            "mad_z_score": 24.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "DHAULI",
+            "bin_start": "2025-12-03 08:00:00",
+            "no_power_supply_count": 10,
+            "baseline_mean": 0.25,
+            "z_score": 10.45,
+            "mad_z_score": 20.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "BIDANASI",
+            "bin_start": "2025-12-03 11:00:00",
+            "no_power_supply_count": 10,
+            "baseline_mean": 0.75,
+            "z_score": 9.914,
+            "mad_z_score": 18.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "BIDANASI",
+            "bin_start": "2025-12-03 12:00:00",
+            "no_power_supply_count": 8,
+            "baseline_mean": 0.25,
+            "z_score": 8.306,
+            "mad_z_score": 16.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "BARANG",
+            "bin_start": "2025-12-03 17:00:00",
+            "no_power_supply_count": 9,
+            "baseline_mean": 0.25,
+            "z_score": 9.378,
+            "mad_z_score": 18.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          }
+        ]
+      },
+      "sub_division_name": {
+        "rule_threshold_count_per_bin": 34,
+        "alerts_total_all_history": 1769,
+        "alerts_in_val_window": 42,
+        "method_breakdown": {
+          "rule_only": 5,
+          "multi_method": 37
+        },
+        "top_alerts_val": [
+          {
+            "geo_value": "NAYAPALLI",
+            "bin_start": "2025-12-02 21:00:00",
+            "no_power_supply_count": 16,
+            "baseline_mean": 1.25,
+            "z_score": 15.809,
+            "mad_z_score": 30.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "PERIPHERI",
+            "bin_start": "2025-12-03 08:00:00",
+            "no_power_supply_count": 17,
+            "baseline_mean": 2.75,
+            "z_score": 4.94,
+            "mad_z_score": 4.184,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "RASULGARH",
+            "bin_start": "2025-12-04 11:00:00",
+            "no_power_supply_count": 15,
+            "baseline_mean": 2.5,
+            "z_score": 12.5,
+            "mad_z_score": 10.07,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "RASULGARH",
+            "bin_start": "2025-12-05 17:00:00",
+            "no_power_supply_count": 18,
+            "baseline_mean": 3.0,
+            "z_score": 5.722,
+            "mad_z_score": 5.507,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "JOBRA",
+            "bin_start": "2025-12-07 08:00:00",
+            "no_power_supply_count": 16,
+            "baseline_mean": 1.0,
+            "z_score": 30.0,
+            "mad_z_score": 30.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "KHANDAGIRI",
+            "bin_start": "2025-12-11 15:00:00",
+            "no_power_supply_count": 17,
+            "baseline_mean": 2.5,
+            "z_score": 4.68,
+            "mad_z_score": 32.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "DHENKANAL Sub Div",
+            "bin_start": "2025-12-11 16:00:00",
+            "no_power_supply_count": 17,
+            "baseline_mean": 2.25,
+            "z_score": 8.199,
+            "mad_z_score": 7.566,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "DHENKANAL Sub Div",
+            "bin_start": "2025-12-11 17:00:00",
+            "no_power_supply_count": 15,
+            "baseline_mean": 0.75,
+            "z_score": 10.721,
+            "mad_z_score": 11.681,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "NIALI",
+            "bin_start": "2025-12-13 17:00:00",
+            "no_power_supply_count": 15,
+            "baseline_mean": 3.25,
+            "z_score": 2.634,
+            "mad_z_score": 6.809,
+            "methods_agreeing": 1,
+            "confidence": 0.5952
+          },
+          {
+            "geo_value": "BADAMBADI",
+            "bin_start": "2025-12-14 19:00:00",
+            "no_power_supply_count": 30,
+            "baseline_mean": 0.0,
+            "z_score": 60.0,
+            "mad_z_score": 60.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          }
+        ]
+      },
+      "division_name": {
+        "rule_threshold_count_per_bin": 63,
+        "alerts_total_all_history": 819,
+        "alerts_in_val_window": 5,
+        "method_breakdown": {
+          "rule_only": 0,
+          "multi_method": 5
+        },
+        "top_alerts_val": [
+          {
+            "geo_value": "CDD-2,CUTTACK",
+            "bin_start": "2025-12-14 19:00:00",
+            "no_power_supply_count": 31,
+            "baseline_mean": 1.0,
+            "z_score": 17.394,
+            "mad_z_score": 24.571,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "PED,PURI",
+            "bin_start": "2025-12-17 07:00:00",
+            "no_power_supply_count": 31,
+            "baseline_mean": 3.5,
+            "z_score": 5.5,
+            "mad_z_score": 10.83,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "BED,BHUBANESWAR",
+            "bin_start": "2025-12-17 12:00:00",
+            "no_power_supply_count": 40,
+            "baseline_mean": 10.5,
+            "z_score": 6.796,
+            "mad_z_score": 14.123,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "BCDD-2 ,BHUBANESWAR",
+            "bin_start": "2025-12-25 08:00:00",
+            "no_power_supply_count": 32,
+            "baseline_mean": 5.0,
+            "z_score": 12.974,
+            "mad_z_score": 9.912,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "BCDD-2 ,BHUBANESWAR",
+            "bin_start": "2026-01-29 18:00:00",
+            "no_power_supply_count": 37,
+            "baseline_mean": 10.0,
+            "z_score": 6.576,
+            "mad_z_score": 5.457,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          }
+        ]
+      }
+    },
+    "method_notes": [
+      "Unsupervised detection; no outage ground truth exists -> outputs are candidate clusters for dispatch review.",
+      "Baselines use only strictly-earlier same-hour-of-week history (time-safe).",
+      "sklearn.ensemble unavailable (Application Control); robust MAD z-score used as the unsupervised anomaly method."
+    ]
+  }
+}

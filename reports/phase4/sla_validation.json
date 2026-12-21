@@ -1,0 +1,105 @@
+{
+  "rules_parsed": 14,
+  "units_present": [
+    "calendar_days",
+    "hours",
+    "working_days"
+  ],
+  "val_sample_rows": 5000,
+  "sample_status_group_counts": {
+    "ambiguous": 4463,
+    "matched": 528,
+    "unmatched": 9
+  },
+  "sample_sla_status_counts": {
+    "resolved_within_sla": 3656,
+    "resolved_after_sla": 1333,
+    "no_applicable_rule": 9,
+    "overdue": 2
+  },
+  "full_val_phase3_report": {
+    "parsed_rules": 14,
+    "rule_groups": 4,
+    "val_sla": {
+      "rows": 91685,
+      "match_status_counts": {
+        "ambiguous": 81953,
+        "matched": 9507,
+        "unmatched": 225
+      },
+      "sla_status_counts": {
+        "resolved_within_sla": 67382,
+        "resolved_after_sla": 24006,
+        "no_applicable_rule": 225,
+        "overdue": 72
+      },
+      "ambiguous_rule_rows": 90724,
+      "evaluation_note": "Statuses computed historically with now = max(val registration)+60d; completed complaints judged vs conservative deadline.",
+      "per_type": [
+        {
+          "complaint_type": "Billing Matters",
+          "n": 736,
+          "resolved_after_sla": 341,
+          "overdue": 0,
+          "resolved_after_sla_rate": 0.4633
+        },
+        {
+          "complaint_type": "Emergency",
+          "n": 225,
+          "resolved_after_sla": 0,
+          "overdue": 0,
+          "resolved_after_sla_rate": 0.0
+        },
+        {
+          "complaint_type": "Meter Management",
+          "n": 5225,
+          "resolved_after_sla": 1635,
+          "overdue": 72,
+          "resolved_after_sla_rate": 0.3129
+        },
+        {
+          "complaint_type": "Meter Reading",
+          "n": 99,
+          "resolved_after_sla": 1,
+          "overdue": 0,
+          "resolved_after_sla_rate": 0.0101
+        },
+        {
+          "complaint_type": "No Power Supply-Area",
+          "n": 22094,
+          "resolved_after_sla": 5326,
+          "overdue": 0,
+          "resolved_after_sla_rate": 0.2411
+        },
+        {
+          "complaint_type": "No Power Supply-Individual",
+          "n": 54535,
+          "resolved_after_sla": 16703,
+          "overdue": 0,
+          "resolved_after_sla_rate": 0.3063
+        },
+        {
+          "complaint_type": "Supply Issues",
+          "n": 8771,
+          "resolved_after_sla": 0,
+          "overdue": 0,
+          "resolved_after_sla_rate": 0.0
+        }
+      ]
+    }
+  },
+  "representative_examples": {
+    "6h_deadline": "2025-12-01 16:00:00",
+    "24h_deadline": "2025-12-02 10:00:00",
+    "30_working_days_deadline": "2026-01-05 10:00:00",
+    "completed_before_deadline": "resolved_within_sla",
+    "completed_after_deadline": "resolved_after_sla",
+    "unresolved_after_deadline": "overdue",
+    "missing_rule": "no_applicable_rule"
+  },
+  "assumptions_and_limitations": [
+    "Working days are defined as Monday-Saturday (Mon=0..Sat=5), excluding Sundays only.",
+    "No public-holiday calendar is provided in the dataset; state/utility holidays are not modeled.",
+    "82%+ of validation rows map to multiple candidate rules (e.g. urban vs rural or voltage-level rules) and are explicitly preserved as ambiguous rather than arbitrarily collapsed."
+  ]
+}

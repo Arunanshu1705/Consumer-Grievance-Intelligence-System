@@ -12,7 +12,11 @@ import numpy as np
 import pandas as pd
 
 from src.config import RAW_CATEGORICAL_FEATURES
-from src.preprocessing import combine_date_time, select_intake_features
+from src.preprocessing import (
+    combine_date_time,
+    select_intake_features,
+    timestamps_to_unix_seconds,
+)
 
 ENGINEERED_NUMERIC_FEATURES = [
     "hour",
@@ -180,21 +184,30 @@ def _compute_past_window_counts(
     """
     n = len(ts_seconds)
     out = {w: np.zeros(n, dtype=np.float32) for w in windows_seconds}
-    gap = np.full(n, np.nan, dtype=np.float32) if compute_gap else None
+    gap = np.full(n, -1.0, dtype=np.float32) if compute_gap else None
+
+    valid_ts_mask = np.isfinite(ts_seconds)
+    if not valid_ts_mask.any():
+        return out, gap
+
+    valid_idx = np.flatnonzero(valid_ts_mask)
+    ts_valid = ts_seconds[valid_idx]
+    gc_valid = group_codes[valid_idx]
 
     # Sort primarily by group code, secondarily by timestamp
-    order = np.lexsort((ts_seconds, group_codes))
-    g_sorted = group_codes[order]
-    t_sorted = ts_seconds[order]
+    order_local = np.lexsort((ts_valid, gc_valid))
+    g_sorted = gc_valid[order_local]
+    t_sorted = ts_valid[order_local]
+    orig_sorted = valid_idx[order_local]
 
     # Locate contiguous group boundaries
     boundaries = np.flatnonzero(np.diff(g_sorted)) + 1
     starts = np.concatenate(([0], boundaries))
-    ends = np.concatenate((boundaries, [n]))
+    ends = np.concatenate((boundaries, [len(ts_valid)]))
 
     for s, e in zip(starts, ends):
         ts_g = t_sorted[s:e]
-        idx_g = order[s:e]
+        idx_g = orig_sorted[s:e]
         # `left` index gives count of elements strictly < t
         hi = np.searchsorted(ts_g, ts_g, side="left")
         for w in windows_seconds:
@@ -277,20 +290,14 @@ def add_causal_past_volume_features(
     strictly earlier `val` complaints (zero future leakage, zero target usage).
     """
     tr_raw = select_intake_features(train_raw)
-    tr_ts = (
+    tr_ts = timestamps_to_unix_seconds(
         combine_date_time(tr_raw["complaint_date"], tr_raw["complaint_time"])
-        .astype("int64")
-        .to_numpy()
-        // 10**9
     )
 
     if val_raw is not None and val_feat is not None:
         va_raw = select_intake_features(val_raw)
-        va_ts = (
+        va_ts = timestamps_to_unix_seconds(
             combine_date_time(va_raw["complaint_date"], va_raw["complaint_time"])
-            .astype("int64")
-            .to_numpy()
-            // 10**9
         )
         n_tr = len(tr_raw)
         ts_all = np.concatenate([tr_ts, va_ts])

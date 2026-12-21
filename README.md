@@ -5,9 +5,9 @@ Modular, leakage-safe machine learning pipeline for electricity consumer complai
 
 ## Phase status
 - **Phase 1** — data caching, quality checks, EDA, baseline classifiers (`main.py`).
-- **Phase 2** — 51-experiment benchmark: feature ablation, 7-class complaint model, 3-strategy office routing, binary emergency detection (`run_phase2.py`). Best bundles: `models/best_complaint_classifier.joblib`, `models/best_office_router.joblib`, `models/best_emergency_detector.joblib`.
+- **Phase 2** — 51-experiment benchmark: feature ablation, 7-class complaint model, 3-strategy office routing, binary emergency detection (`run_phase2.py`).
 - **Phase 3** — resolution-time regression, response-time-rule SLA engine, duplicate & outage-cluster detection, Streamlit dashboard (`run_phase3.py`, `app/streamlit_app.py`).
-  - Note: `models/best_complaint_classifier.joblib` currently holds the verified `xgboost__tempered_sqrt` fallback (val Macro-F1=0.4493) because the CatBoost winner could not complete training on this machine's RAM budget; re-run `python restore_models.py --only complaint` on a larger machine to restore the true winner (Macro-F1=0.4611).
+- **Phase 4** — final technical validation, datetime-unit bug fix (`timestamps_to_unix_seconds` in `src/preprocessing.py`), causal feature regeneration, retraining & promotion of complaint classifier (`XGBoost`, val Macro-F1 `0.4525`, Acc `0.6896`), office router (`LightGBM Cal`, val Macro-F1 `0.7445`, Acc `0.9849`), and emergency detector (`CatBoost`, val PR-AUC `0.1877`, ROC-AUC `0.9360`), 36/36 regression tests passing, `models/model_manifest.json`, and `reports/phase4/FINAL_TECHNICAL_VALIDATION_REPORT.md`.
 
 ## Environment note (Windows Application Control)
 This machine's Application Control policy blocks several scikit-learn native binaries (`_cython_blas`, `_quad_tree`, `_cd_fast`, ...). Consequently `sklearn.metrics`, `sklearn.ensemble`, `sklearn.tree`, `sklearn.linear_model` and `sklearn.model_selection` cannot be imported. The project works around this:
@@ -66,8 +66,18 @@ python -m streamlit run app/streamlit_app.py
 
 ## Tests
 ```powershell
-python -m unittest tests.test_phase3 -v
+python -m pytest -v
 ```
+All 36 automated tests (datetime conversion, causal past-volume features, inference consistency, SLA engine, duplicate detection, outage detection, resolution-time target construction, and Phase 3 suite) pass.
+
+## Model Manifest & Phase 4 Validation
+- Active model manifest: `models/model_manifest.json`
+- Archived Phase 2/3 artifacts: `models/archive_phase2_3/`
+- Final technical validation report: `reports/phase4/FINAL_TECHNICAL_VALIDATION_REPORT.md`
+- Machine-readable validation summary: `reports/phase4/final_validation_summary.json`
+
+## Team Contributions
+- *[Placeholder — add team member roles and contributions before final hackathon submission]*
 
 ## Data-use terms
 Raw dataset files are masked utility data shared exclusively for the Odisha Energy Innovation Hackathon 2027. `.gitignore` excludes all `.parquet`, `.csv`, and model artifact files in `dataset/` and `models/` to prevent accidental commits.
