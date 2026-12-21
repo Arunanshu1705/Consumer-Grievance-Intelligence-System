@@ -652,44 +652,61 @@ elif page == "SLA & Resolution Tracking":
         else: empty_state("Compute SLA results to review rule-based outcomes and resolution performance.")
 
 elif page == "Analytics & Reports":
-    header("Analytics & reports","Explore historical demand and export the underlying operational records.","ANALYTICS")
+    header("Analytics & Reports","Explore historical complaint demand, service outcomes and administrative workload.","ANALYTICS WORKSPACE · VALIDATION DATA")
     d,err=section_data("val")
     if d is None: st.warning(f"Analytics data unavailable: {err}")
     else:
-        c1,c2,c3=st.columns(3)
-        with c1: area=st.selectbox("Administrative area",["All"]+sorted(d.section_name.dropna().astype(str).unique()) if "section_name" in d else ["All"])
-        with c2: cat_col="complaint_type" if "complaint_type" in d else "category" if "category" in d else None; cat=st.selectbox("Category",["All"]+(sorted(d[cat_col].dropna().astype(str).unique()) if cat_col else []))
-        with c3: source=st.selectbox("Source",["All"]+(sorted(d.source.dropna().astype(str).unique()) if "source" in d else []))
-        view=d.copy()
-        if area!="All" and "section_name" in view: view=view[view.section_name.astype(str)==area]
-        if cat!="All" and cat_col: view=view[view[cat_col].astype(str)==cat]
-        if source!="All" and "source" in view: view=view[view.source.astype(str)==source]
-        if "complaint_date" in view:
-            dates=pd.to_datetime(view.complaint_date,errors="coerce").dropna()
-            if len(dates):
-                dr=st.date_input("Date range",value=(dates.min().date(),dates.max().date()))
-                if isinstance(dr,tuple) and len(dr)==2:
-                    dt=pd.to_datetime(view.complaint_date,errors="coerce"); view=view[(dt>=pd.Timestamp(dr[0]))&(dt<=pd.Timestamp(dr[1])+pd.Timedelta(days=1))]
+        valid=pd.to_datetime(d.complaint_date,errors="coerce").dropna()
+        lo,hi=valid.min().date(),valid.max().date()
+        dr=st.date_input("Reporting period · validation dataset",value=(lo,hi),key="analytics_period")
+        start,end=dr if isinstance(dr,tuple) and len(dr)==2 else (lo,hi)
+        dates=pd.to_datetime(d.complaint_date,errors="coerce").dt.normalize()
+        view=d.loc[dates.between(pd.Timestamp(start),pd.Timestamp(end))].copy()
+        cat_col="complaint_type" if "complaint_type" in view else None
+        fs=st.columns(4)
+        filters={"complaint_type":"Complaint category","source":"Source","circle_name":"Circle","division_name":"Division"}
+        selected={}
+        for col,(field,label) in zip(fs,filters.items()):
+            with col:
+                values=sorted(view[field].fillna("Unknown").astype(str).unique()) if field in view else []
+                selected[field]=st.multiselect(label,values,key=f"analytics_{field}")
+        for field,values in selected.items():
+            if values: view=view[view[field].fillna("Unknown").astype(str).isin(values)]
+        st.caption(f"Filtered historical validation records: {len(view):,} · selected {start} through {end} · not live operational statistics")
+        section_heading("Demand and service analysis")
         left,right=st.columns(2)
         with left:
-            st.subheader("Complaint trend")
-            if "complaint_date" in view:
-                trend=pd.to_datetime(view.complaint_date,errors="coerce").dropna().dt.to_period("M").astype(str).value_counts().sort_index()
-                if len(trend): st.plotly_chart(px.area(x=trend.index,y=trend.values,labels={"x":"Month","y":"Complaints"},color_discrete_sequence=["#2878D0"]),use_container_width=True)
-                else: chart_or_empty(None)
+            section_heading("Monthly complaint trend")
+            trend=pd.to_datetime(view.complaint_date,errors="coerce").dropna().dt.to_period("M").astype(str).value_counts().sort_index()
+            if len(trend): render_chart(px.line(x=trend.index,y=trend.values,markers=True,labels={"x":"Month","y":"Complaints"},color_discrete_sequence=["#2864E8"]))
+            else: empty_state("No dated complaints match these filters.")
         with right:
-            st.subheader("Category distribution")
-            if cat_col: st.plotly_chart(px.bar(view[cat_col].fillna("Unknown").value_counts().head(10).rename_axis("Category").reset_index(name="Complaints"),x="Complaints",y="Category",orientation="h",color_discrete_sequence=["#142B49"]),use_container_width=True)
-            else: chart_or_empty(None)
+            section_heading("Category comparison")
+            if cat_col:
+                counts=overview_category_counts(view).sort_values().rename_axis("Category").reset_index(name="Complaints")
+                render_chart(px.bar(counts,x="Complaints",y="Category",orientation="h",color_discrete_sequence=["#142B45"]))
+            else: empty_state("Complaint category labels unavailable.")
         left,right=st.columns(2)
         with left:
-            st.subheader("Office workload")
-            office="office_that_resolved_it" if "office_that_resolved_it" in view else None
-            if office: st.plotly_chart(px.bar(view[office].fillna("Unknown").value_counts().rename_axis("Office").reset_index(name="Complaints"),x="Office",y="Complaints",color_discrete_sequence=["#2878D0"]),use_container_width=True)
-            else: chart_or_empty(None,"Resolved office labels are unavailable.")
+            section_heading("Administrative-area demand · top 12 sections")
+            if "section_name" in view:
+                area=normalized_count_series(view,"section_name").head(12).sort_values().rename_axis("Section").reset_index(name="Complaints")
+                render_chart(px.bar(area,x="Complaints",y="Section",orientation="h",color_discrete_sequence=["#16A6A1"]))
+            else: empty_state("Section information unavailable.")
         with right:
-            st.subheader("Resolution-time analysis")
-            if "resolution_hours" in view: st.plotly_chart(px.histogram(view,x="resolution_hours",nbins=40,color_discrete_sequence=["#2878D0"]),use_container_width=True)
-            else: st.info("Actual resolution duration is unavailable in this split.")
-        st.caption("Emergency, SLA, duplicate and outage performance metrics are available in validated reports; operational alert counts require running the corresponding analysis against the selected records.")
-        st.download_button("Download filtered records",view.to_csv(index=False),"gridintel_analytics.csv","text/csv")
+            section_heading("Resolved office workload")
+            if "office_that_resolved_it" in view:
+                offices=normalized_count_series(view,"office_that_resolved_it").sort_values().rename_axis("Office").reset_index(name="Complaints")
+                render_chart(px.bar(offices,x="Complaints",y="Office",orientation="h",color_discrete_sequence=["#2864E8"]))
+            else: empty_state("Resolved office labels unavailable in this data split.")
+        section_heading("Historical resolution analysis")
+        if {"complaint_date","complaint_time","completion_by_date","completion_time"}.issubset(view):
+            from src.preprocessing import combine_date_time
+            registered=combine_date_time(view.complaint_date,view.complaint_time)
+            completed=combine_date_time(view.completion_by_date,view.completion_time)
+            hours=(completed-registered).dt.total_seconds()/3600
+            hours=hours[hours.notna() & np.isfinite(hours) & (hours>=0)]
+            if len(hours): st.caption(f"Actual completed cases only · {len(hours):,} valid durations · mean {hours.mean():.1f} hours · median {hours.median():.1f} hours"); render_chart(px.histogram(x=hours.clip(upper=hours.quantile(.99)),nbins=35,labels={"x":"Actual hours (display capped at p99)","y":"Complaints"},color_discrete_sequence=["#159D9A"]))
+            else: empty_state("No valid completed complaint durations match these filters.")
+        else: empty_state("Completion timestamp fields are unavailable; actual resolution time cannot be computed.")
+        st.download_button("Download filtered validation records",view.to_csv(index=False),"gridintel_analytics.csv","text/csv")
