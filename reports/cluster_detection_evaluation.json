@@ -1,0 +1,515 @@
+{
+  "windows_minutes": {
+    "15": {
+      "clusters": 70490,
+      "complaints_in_clusters": 173261,
+      "pct_of_train": 23.3464,
+      "max_cluster_size": 40,
+      "mean_cluster_size": 2.458,
+      "mean_confidence": 0.6877,
+      "cluster_type_counts": {
+        "outage_cluster_candidate": 58999,
+        "probable_duplicate": 11491
+      }
+    },
+    "30": {
+      "clusters": 89466,
+      "complaints_in_clusters": 231977,
+      "pct_of_train": 31.2582,
+      "max_cluster_size": 71,
+      "mean_cluster_size": 2.593,
+      "mean_confidence": 0.703,
+      "cluster_type_counts": {
+        "outage_cluster_candidate": 76352,
+        "probable_duplicate": 13114
+      }
+    },
+    "60": {
+      "clusters": 109561,
+      "complaints_in_clusters": 300295,
+      "pct_of_train": 40.4638,
+      "max_cluster_size": 108,
+      "mean_cluster_size": 2.741,
+      "mean_confidence": 0.7142,
+      "cluster_type_counts": {
+        "outage_cluster_candidate": 94729,
+        "probable_duplicate": 14832
+      }
+    },
+    "120": {
+      "clusters": 127569,
+      "complaints_in_clusters": 373139,
+      "pct_of_train": 50.2793,
+      "max_cluster_size": 109,
+      "mean_cluster_size": 2.925,
+      "mean_confidence": 0.723,
+      "cluster_type_counts": {
+        "outage_cluster_candidate": 111208,
+        "probable_duplicate": 16361
+      }
+    },
+    "240": {
+      "clusters": 139500,
+      "complaints_in_clusters": 443779,
+      "pct_of_train": 59.7979,
+      "max_cluster_size": 109,
+      "mean_cluster_size": 3.181,
+      "mean_confidence": 0.7205,
+      "cluster_type_counts": {
+        "outage_cluster_candidate": 121695,
+        "probable_duplicate": 17805
+      }
+    }
+  },
+  "notes": [
+    "No ground-truth duplicate labels exist; outputs are probable clusters for review, not confirmed duplicates.",
+    "Blocking key uses geo+category+source+segment+(sub_type when available); identical intake signature inside the window is required.",
+    "Clusters are bounded by BOTH max inter-event gap and max total span (<= window), preventing busy periods from chaining into mega-clusters.",
+    "Confidence combines time-tightness, cluster size, and a rarity 'surprise' ratio (observed vs expected collisions for that signature) \u2014 heuristic, not calibrated.",
+    "Test split has no sub_type, so use_sub_type must be disabled for intake-only inference."
+  ],
+  "top_clusters_60min": [
+    {
+      "cluster_id": "dup_089741",
+      "cluster_type": "probable_duplicate",
+      "nps_share": 0.0,
+      "dominant_sub_type": "Low Voltage",
+      "size": 108,
+      "geo_value": "CS PUR 1",
+      "category": "DOM_OTH",
+      "source": "Call Centre",
+      "sub_type": "Low Voltage",
+      "first_registered": "2025-08-05 23:00:56",
+      "last_registered": "2025-08-06 00:00:46",
+      "timespan_minutes": 59.83,
+      "confidence": 0.9958
+    },
+    {
+      "cluster_id": "dup_022424",
+      "cluster_type": "probable_duplicate",
+      "nps_share": 0.0,
+      "dominant_sub_type": "Low Voltage",
+      "size": 63,
+      "geo_value": "Rasulagarh S/O",
+      "category": "DOM_OTH",
+      "source": "Call Centre",
+      "sub_type": "Low Voltage",
+      "first_registered": "2025-04-07 21:57:18",
+      "last_registered": "2025-04-07 22:55:57",
+      "timespan_minutes": 58.65,
+      "confidence": 0.9929
+    },
+    {
+      "cluster_id": "dup_089800",
+      "cluster_type": "probable_duplicate",
+      "nps_share": 0.0,
+      "dominant_sub_type": "Low Voltage",
+      "size": 61,
+      "geo_value": "CS PUR 1",
+      "category": "DOM_OTH",
+      "source": "Call Centre",
+      "sub_type": "Low Voltage",
+      "first_registered": "2025-10-14 21:34:33",
+      "last_registered": "2025-10-14 22:33:39",
+      "timespan_minutes": 59.1,
+      "confidence": 0.9926
+    },
+    {
+      "cluster_id": "dup_106929",
+      "cluster_type": "probable_duplicate",
+      "nps_share": 0.0,
+      "dominant_sub_type": "Meter Faulty",
+      "size": 58,
+      "geo_value": "Bamur",
+      "category": "DOM_OTH",
+      "source": "Customer Care Centre",
+      "sub_type": "Meter Faulty",
+      "first_registered": "2025-09-23 18:40:56",
+      "last_registered": "2025-09-23 19:20:57",
+      "timespan_minutes": 40.02,
+      "confidence": 0.9947
+    },
+    {
+      "cluster_id": "dup_055474",
+      "cluster_type": "probable_duplicate",
+      "nps_share": 0.0,
+      "dominant_sub_type": "Low Voltage",
+      "size": 53,
+      "geo_value": "KANANVIHAR",
+      "category": "DOM_OTH",
+      "source": "Call Centre",
+      "sub_type": "Low Voltage",
+      "first_registered": "2025-09-25 22:09:44",
+      "last_registered": "2025-09-25 23:06:17",
+      "timespan_minutes": 56.55,
+      "confidence": 0.9918
+    },
+    {
+      "cluster_id": "dup_101669",
+      "cluster_type": "probable_duplicate",
+      "nps_share": 0.0,
+      "dominant_sub_type": "Meter Faulty",
+      "size": 53,
+      "geo_value": "BALIKUDA 2",
+      "category": "DOM_OTH",
+      "source": "Customer Care Centre",
+      "sub_type": "Meter Faulty",
+      "first_registered": "2025-10-14 15:33:58",
+      "last_registered": "2025-10-14 16:31:31",
+      "timespan_minutes": 57.55,
+      "confidence": 0.9917
+    },
+    {
+      "cluster_id": "dup_101662",
+      "cluster_type": "probable_duplicate",
+      "nps_share": 0.0,
+      "dominant_sub_type": "Meter Faulty",
+      "size": 53,
+      "geo_value": "BALIKUDA 2",
+      "category": "DOM_OTH",
+      "source": "Customer Care Centre",
+      "sub_type": "Meter Faulty",
+      "first_registered": "2025-09-07 20:36:08",
+      "last_registered": "2025-09-07 21:35:43",
+      "timespan_minutes": 59.58,
+      "confidence": 0.9914
+    },
+    {
+      "cluster_id": "dup_107728",
+      "cluster_type": "outage_cluster_candidate",
+      "nps_share": 1.0,
+      "dominant_sub_type": "No Power Supply-Individual",
+      "size": 52,
+      "geo_value": "BALICHANDRAPUR",
+      "category": "DOM_OTH",
+      "source": "Fuse Call Centre",
+      "sub_type": "No Power Supply-Individual",
+      "first_registered": "2025-10-30 20:58:42",
+      "last_registered": "2025-10-30 21:32:31",
+      "timespan_minutes": 33.82,
+      "confidence": 0.995
+    },
+    {
+      "cluster_id": "dup_107723",
+      "cluster_type": "outage_cluster_candidate",
+      "nps_share": 1.0,
+      "dominant_sub_type": "No Power Supply-Individual",
+      "size": 49,
+      "geo_value": "BALICHANDRAPUR",
+      "category": "DOM_OTH",
+      "source": "Fuse Call Centre",
+      "sub_type": "No Power Supply-Individual",
+      "first_registered": "2025-10-29 12:42:12",
+      "last_registered": "2025-10-29 13:40:22",
+      "timespan_minutes": 58.17,
+      "confidence": 0.9909
+    },
+    {
+      "cluster_id": "dup_107499",
+      "cluster_type": "probable_duplicate",
+      "nps_share": 0.0,
+      "dominant_sub_type": "Low Voltage",
+      "size": 47,
+      "geo_value": "BARAMUNDA",
+      "category": "DOM_OTH",
+      "source": "Call Centre",
+      "sub_type": "Low Voltage",
+      "first_registered": "2025-08-17 21:48:31",
+      "last_registered": "2025-08-17 22:47:40",
+      "timespan_minutes": 59.15,
+      "confidence": 0.9904
+    }
+  ],
+  "outage_detection": {
+    "geo_levels": {
+      "section_name": {
+        "rule_threshold_count_per_bin": 18,
+        "alerts_total_all_history": 4044,
+        "alerts_in_val_window": 156,
+        "method_breakdown": {
+          "rule_only": 13,
+          "multi_method": 143
+        },
+        "top_alerts_val": [
+          {
+            "geo_value": "Bantla",
+            "bin_start": "2025-12-01 06:00:00",
+            "no_power_supply_count": 8,
+            "baseline_mean": 0.25,
+            "z_score": 8.306,
+            "mad_z_score": 16.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "IRC NAYAPALLI",
+            "bin_start": "2025-12-02 14:00:00",
+            "no_power_supply_count": 9,
+            "baseline_mean": 0.75,
+            "z_score": 6.207,
+            "mad_z_score": 6.848,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "CS PUR 1",
+            "bin_start": "2025-12-02 15:00:00",
+            "no_power_supply_count": 13,
+            "baseline_mean": 0.5,
+            "z_score": 9.151,
+            "mad_z_score": 26.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "KORUA",
+            "bin_start": "2025-12-02 18:00:00",
+            "no_power_supply_count": 11,
+            "baseline_mean": 0.25,
+            "z_score": 11.522,
+            "mad_z_score": 22.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "VSS NAGAR",
+            "bin_start": "2025-12-02 21:00:00",
+            "no_power_supply_count": 15,
+            "baseline_mean": 0.25,
+            "z_score": 15.809,
+            "mad_z_score": 30.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "CS PUR 2",
+            "bin_start": "2025-12-03 08:00:00",
+            "no_power_supply_count": 12,
+            "baseline_mean": 0.75,
+            "z_score": 6.253,
+            "mad_z_score": 24.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "DHAULI",
+            "bin_start": "2025-12-03 08:00:00",
+            "no_power_supply_count": 10,
+            "baseline_mean": 0.25,
+            "z_score": 10.45,
+            "mad_z_score": 20.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "BIDANASI",
+            "bin_start": "2025-12-03 11:00:00",
+            "no_power_supply_count": 10,
+            "baseline_mean": 0.75,
+            "z_score": 9.914,
+            "mad_z_score": 18.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "BIDANASI",
+            "bin_start": "2025-12-03 12:00:00",
+            "no_power_supply_count": 8,
+            "baseline_mean": 0.25,
+            "z_score": 8.306,
+            "mad_z_score": 16.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "BARANG",
+            "bin_start": "2025-12-03 17:00:00",
+            "no_power_supply_count": 9,
+            "baseline_mean": 0.25,
+            "z_score": 9.378,
+            "mad_z_score": 18.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          }
+        ]
+      },
+      "sub_division_name": {
+        "rule_threshold_count_per_bin": 34,
+        "alerts_total_all_history": 1769,
+        "alerts_in_val_window": 42,
+        "method_breakdown": {
+          "rule_only": 5,
+          "multi_method": 37
+        },
+        "top_alerts_val": [
+          {
+            "geo_value": "NAYAPALLI",
+            "bin_start": "2025-12-02 21:00:00",
+            "no_power_supply_count": 16,
+            "baseline_mean": 1.25,
+            "z_score": 15.809,
+            "mad_z_score": 30.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "PERIPHERI",
+            "bin_start": "2025-12-03 08:00:00",
+            "no_power_supply_count": 17,
+            "baseline_mean": 2.75,
+            "z_score": 4.94,
+            "mad_z_score": 4.184,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "RASULGARH",
+            "bin_start": "2025-12-04 11:00:00",
+            "no_power_supply_count": 15,
+            "baseline_mean": 2.5,
+            "z_score": 12.5,
+            "mad_z_score": 10.07,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "RASULGARH",
+            "bin_start": "2025-12-05 17:00:00",
+            "no_power_supply_count": 18,
+            "baseline_mean": 3.0,
+            "z_score": 5.722,
+            "mad_z_score": 5.507,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "JOBRA",
+            "bin_start": "2025-12-07 08:00:00",
+            "no_power_supply_count": 16,
+            "baseline_mean": 1.0,
+            "z_score": 30.0,
+            "mad_z_score": 30.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "KHANDAGIRI",
+            "bin_start": "2025-12-11 15:00:00",
+            "no_power_supply_count": 17,
+            "baseline_mean": 2.5,
+            "z_score": 4.68,
+            "mad_z_score": 32.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "DHENKANAL Sub Div",
+            "bin_start": "2025-12-11 16:00:00",
+            "no_power_supply_count": 17,
+            "baseline_mean": 2.25,
+            "z_score": 8.199,
+            "mad_z_score": 7.566,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "DHENKANAL Sub Div",
+            "bin_start": "2025-12-11 17:00:00",
+            "no_power_supply_count": 15,
+            "baseline_mean": 0.75,
+            "z_score": 10.721,
+            "mad_z_score": 11.681,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "NIALI",
+            "bin_start": "2025-12-13 17:00:00",
+            "no_power_supply_count": 15,
+            "baseline_mean": 3.25,
+            "z_score": 2.634,
+            "mad_z_score": 6.809,
+            "methods_agreeing": 1,
+            "confidence": 0.5952
+          },
+          {
+            "geo_value": "BADAMBADI",
+            "bin_start": "2025-12-14 19:00:00",
+            "no_power_supply_count": 30,
+            "baseline_mean": 0.0,
+            "z_score": 60.0,
+            "mad_z_score": 60.0,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          }
+        ]
+      },
+      "division_name": {
+        "rule_threshold_count_per_bin": 63,
+        "alerts_total_all_history": 819,
+        "alerts_in_val_window": 5,
+        "method_breakdown": {
+          "rule_only": 0,
+          "multi_method": 5
+        },
+        "top_alerts_val": [
+          {
+            "geo_value": "CDD-2,CUTTACK",
+            "bin_start": "2025-12-14 19:00:00",
+            "no_power_supply_count": 31,
+            "baseline_mean": 1.0,
+            "z_score": 17.394,
+            "mad_z_score": 24.571,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "PED,PURI",
+            "bin_start": "2025-12-17 07:00:00",
+            "no_power_supply_count": 31,
+            "baseline_mean": 3.5,
+            "z_score": 5.5,
+            "mad_z_score": 10.83,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "BED,BHUBANESWAR",
+            "bin_start": "2025-12-17 12:00:00",
+            "no_power_supply_count": 40,
+            "baseline_mean": 10.5,
+            "z_score": 6.796,
+            "mad_z_score": 14.123,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "BCDD-2 ,BHUBANESWAR",
+            "bin_start": "2025-12-25 08:00:00",
+            "no_power_supply_count": 32,
+            "baseline_mean": 5.0,
+            "z_score": 12.974,
+            "mad_z_score": 9.912,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          },
+          {
+            "geo_value": "BCDD-2 ,BHUBANESWAR",
+            "bin_start": "2026-01-29 18:00:00",
+            "no_power_supply_count": 37,
+            "baseline_mean": 10.0,
+            "z_score": 6.576,
+            "mad_z_score": 5.457,
+            "methods_agreeing": 2,
+            "confidence": 0.95
+          }
+        ]
+      }
+    },
+    "method_notes": [
+      "Unsupervised detection; no outage ground truth exists -> outputs are candidate clusters for dispatch review.",
+      "Baselines use only strictly-earlier same-hour-of-week history (time-safe).",
+      "sklearn.ensemble unavailable (Application Control); robust MAD z-score used as the unsupervised anomaly method."
+    ]
+  }
+}

@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
-from sklearn.metrics import (
+from src.metrics_lite import (
     average_precision_score,
     confusion_matrix,
     f1_score,

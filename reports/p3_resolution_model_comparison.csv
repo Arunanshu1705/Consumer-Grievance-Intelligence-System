@@ -1,0 +1,5 @@
+task,model,feature_config,target_transform,mae_hours,median_ae_hours,rmse_hours,r2,fit_seconds,predict_seconds
+resolution_hours,catboost,v3_past_volume,log1p,109.8582,23.1361,385.1662,0.1995,811.21,1.38
+resolution_hours,xgboost,v3_past_volume,log1p,111.2182,21.6331,384.5138,0.2022,97.18,0.95
+resolution_hours,lightgbm,v3_past_volume,log1p,113.0043,21.9763,380.4954,0.2188,86.18,1.91
+resolution_hours,dummy_median_log,v3_past_volume,log1p,124.5225,22.3149,443.974,-0.0636,0.0,0.0

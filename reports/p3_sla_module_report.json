@@ -1,0 +1,71 @@
+{
+  "parsed_rules": 14,
+  "rule_groups": 4,
+  "val_sla": {
+    "rows": 91685,
+    "match_status_counts": {
+      "ambiguous": 81953,
+      "matched": 9507,
+      "unmatched": 225
+    },
+    "sla_status_counts": {
+      "resolved_within_sla": 67382,
+      "resolved_after_sla": 24006,
+      "no_applicable_rule": 225,
+      "overdue": 72
+    },
+    "ambiguous_rule_rows": 90724,
+    "evaluation_note": "Statuses computed historically with now = max(val registration)+60d; completed complaints judged vs conservative deadline.",
+    "per_type": [
+      {
+        "complaint_type": "Billing Matters",
+        "n": 736,
+        "resolved_after_sla": 341,
+        "overdue": 0,
+        "resolved_after_sla_rate": 0.4633
+      },
+      {
+        "complaint_type": "Emergency",
+        "n": 225,
+        "resolved_after_sla": 0,
+        "overdue": 0,
+        "resolved_after_sla_rate": 0.0
+      },
+      {
+        "complaint_type": "Meter Management",
+        "n": 5225,
+        "resolved_after_sla": 1635,
+        "overdue": 72,
+        "resolved_after_sla_rate": 0.3129
+      },
+      {
+        "complaint_type": "Meter Reading",
+        "n": 99,
+        "resolved_after_sla": 1,
+        "overdue": 0,
+        "resolved_after_sla_rate": 0.0101
+      },
+      {
+        "complaint_type": "No Power Supply-Area",
+        "n": 22094,
+        "resolved_after_sla": 5326,
+        "overdue": 0,
+        "resolved_after_sla_rate": 0.2411
+      },
+      {
+        "complaint_type": "No Power Supply-Individual",
+        "n": 54535,
+        "resolved_after_sla": 16703,
+        "overdue": 0,
+        "resolved_after_sla_rate": 0.3063
+      },
+      {
+        "complaint_type": "Supply Issues",
+        "n": 8771,
+        "resolved_after_sla": 0,
+        "overdue": 0,
+        "resolved_after_sla_rate": 0.0
+      }
+    ]
+  }
+}

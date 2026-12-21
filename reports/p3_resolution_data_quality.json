@@ -1,0 +1,48 @@
+{
+  "train": {
+    "split": "train",
+    "rows_total": 742132,
+    "missing_registration_or_completion_ts": 61,
+    "missing_resolution_hours": 61,
+    "negative_resolution_hours_dropped": 80,
+    "zero_resolution_hours": 0,
+    "rows_used": 741991,
+    "duration_hours": {
+      "min": 0.0039,
+      "p50": 24.9572,
+      "p90": 743.9061,
+      "p95": 1193.6504,
+      "p99": 2456.7395,
+      "max": 12174.9561
+    },
+    "cleaning_decisions": [
+      "Dropped rows with missing/invalid registration or completion timestamps.",
+      "Dropped rows with negative resolution durations (completion before registration).",
+      "Kept zero-duration rows (same-minute resolution).",
+      "No upper cap applied: target is modelled as log1p(hours) to absorb the heavy right tail."
+    ]
+  },
+  "val": {
+    "split": "val",
+    "rows_total": 91685,
+    "missing_registration_or_completion_ts": 72,
+    "missing_resolution_hours": 72,
+    "negative_resolution_hours_dropped": 11,
+    "zero_resolution_hours": 0,
+    "rows_used": 91602,
+    "duration_hours": {
+      "min": 0.0078,
+      "p50": 25.3754,
+      "p90": 340.8014,
+      "p95": 601.4638,
+      "p99": 1368.9185,
+      "max": 8053.1633
+    },
+    "cleaning_decisions": [
+      "Dropped rows with missing/invalid registration or completion timestamps.",
+      "Dropped rows with negative resolution durations (completion before registration).",
+      "Kept zero-duration rows (same-minute resolution).",
+      "No upper cap applied: target is modelled as log1p(hours) to absorb the heavy right tail."
+    ]
+  }
+}

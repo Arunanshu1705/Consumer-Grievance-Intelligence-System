@@ -1,0 +1,7 @@
+{
+  "complaint": {
+    "path": "D:\\Consumer-Grievance-Intelligence-System\\models\\best_complaint_classifier.joblib",
+    "val_macro_f1": 0.44929647094455544,
+    "fallback": true
+  }
+}

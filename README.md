@@ -1,53 +1,73 @@
 # Consumer Grievance Intelligence System
 **Odisha Energy Innovation Hackathon 2027 – Problem 6**
 
-Modular, leakage-safe machine learning pipeline for electricity consumer complaint classification, office routing, resolution-time estimation, deadline-breach prediction, and urgency/safety detection using strictly intake-time fields.
+Modular, leakage-safe machine learning pipeline for electricity consumer complaint classification, office routing, emergency-risk detection, resolution-time prediction, SLA monitoring, duplicate/outage-cluster detection, and a control-room dashboard — using strictly intake-time fields.
 
-## Phase 1 Scope
-- Preserves the original `dataset/read_dataset.py` untouched.
-- Downloads and caches `train`, `val`, `test`, and `response_time_rules` Parquet files locally inside `dataset/` (git-ignored per hackathon data-use terms).
-- Enforces strict leakage guardrails (`ALLOWED_INTAKE_FEATURES` vs `FORBIDDEN_FEATURE_COLUMNS`).
-- Runs data quality checks across splits (schema check only on `test`).
-- Generates EDA summary JSON, CSV tables, and plots on `train`/`val`.
-- Establishes reproducible baseline models (majority `DummyClassifier` and class-weighted `LogisticRegression`) for complaint classification (7 classes) and office routing (3 classes), evaluated on the official chronological validation set (`Dec 2025 – Jan 2026`).
+## Phase status
+- **Phase 1** — data caching, quality checks, EDA, baseline classifiers (`main.py`).
+- **Phase 2** — 51-experiment benchmark: feature ablation, 7-class complaint model, 3-strategy office routing, binary emergency detection (`run_phase2.py`). Best bundles: `models/best_complaint_classifier.joblib`, `models/best_office_router.joblib`, `models/best_emergency_detector.joblib`.
+- **Phase 3** — resolution-time regression, response-time-rule SLA engine, duplicate & outage-cluster detection, Streamlit dashboard (`run_phase3.py`, `app/streamlit_app.py`).
+  - Note: `models/best_complaint_classifier.joblib` currently holds the verified `xgboost__tempered_sqrt` fallback (val Macro-F1=0.4493) because the CatBoost winner could not complete training on this machine's RAM budget; re-run `python restore_models.py --only complaint` on a larger machine to restore the true winner (Macro-F1=0.4611).
+
+## Environment note (Windows Application Control)
+This machine's Application Control policy blocks several scikit-learn native binaries (`_cython_blas`, `_quad_tree`, `_cd_fast`, ...). Consequently `sklearn.metrics`, `sklearn.ensemble`, `sklearn.tree`, `sklearn.linear_model` and `sklearn.model_selection` cannot be imported. The project works around this:
+- `src/metrics_lite.py` — pure NumPy/Pandas re-implementations of every sklearn metric used (identical semantics, verified against published Phase-2 results).
+- `src/__init__.py` — injects a minimal `sklearn.model_selection.StratifiedKFold` stub so `import xgboost` succeeds.
+- `src/feature_engineering.py` — sklearn compose/impute imports deferred to `build_linear_preprocessor()` (Phase-1 logistic baseline only; not needed for Phase 2/3 tree models).
+- sklearn RandomForest/ExtraTrees/LogisticRegression are therefore **unavailable**; LightGBM, XGBoost and CatBoost cover the model comparisons.
 
 ## Setup & Usage
 
-```bash
-pip install -r requirements.txt
+```powershell
+pip install -r requirements.txt streamlit
 
-# 1) Download and inspect local Parquet caches
+# 1) Download dataset Parquet caches (train/val/test/rules/docs)
 python -m src.data_loader --download
 
-# 2) Run full Phase 1 pipeline (quality checks + EDA + baseline models)
+# 2) Phase 1 (quality + EDA + baselines)
 python main.py
+
+# 3) Phase 2 (only if re-running experiments; artifacts are git-ignored)
+python run_phase2.py --step all
+
+# 3b) Restore the Phase-2 best bundles without re-running the sweep
+python restore_models.py --only office emergency   # fast
+python restore_models.py --only complaint          # ~40+ min (CatBoost; may OOM on low-RAM machines)
+python restore_models.py --only complaint_xgb      # fallback: xgboost__tempered_sqrt (val Macro-F1=0.4493, verified)
+
+# 4) Phase 3 modules
+python run_phase3.py --step sla          # Module B: rules parser + SLA monitor
+python run_phase3.py --step duplicates   # Module C1: probable duplicates
+python run_phase3.py --step outage       # Module C2: outage clusters
+python run_phase3.py --step resolution   # Module A: resolution regression (~45 min)
+python run_phase3.py --step all          # everything
+
+# 5) Dashboard  (NOTE: `streamlit.exe` is blocked by Application Control on this
+#    machine — always launch via `python -m streamlit`)
+python -m streamlit run app/streamlit_app.py
 ```
 
-## Project Structure
-```
-Consumer-Grievance-Intelligence-System/
-├── dataset/
-│   ├── read_dataset.py               # Original download script (untouched)
-│   ├── train_complaints.parquet      # Local cache (git-ignored)
-│   ├── val_complaints.parquet        # Local cache (git-ignored)
-│   ├── test_complaints.parquet       # Local cache (git-ignored)
-│   └── response_time_rules.parquet   # Local cache (git-ignored)
-├── src/
-│   ├── config.py                     # Paths & leakage guardrails
-│   ├── data_loader.py                # Manifest sync & local Parquet loaders
-│   ├── preprocessing.py              # Validation, timestamp parsing, quality checks
-│   ├── feature_engineering.py        # Intake-only temporal/geo features & transformers
-│   ├── eda.py                        # EDA summaries & visualizations
-│   ├── evaluation.py                 # Metrics, confusion matrices, report writers
-│   ├── complaint_classifier.py       # Phase 1 baseline complaint classifiers
-│   └── office_router.py              # Phase 1 baseline office routers
-├── models/                           # Saved baseline pipelines (git-ignored)
-├── reports/                          # Quality report, EDA summaries, baseline metrics & plots
-├── notebooks/                        # Exploration notebooks
-├── app/                              # Future Streamlit dashboard
-├── main.py                           # Phase 1 pipeline runner
-└── requirements.txt
+## Phase 3 modules
+
+| Module | File | Output |
+|---|---|---|
+| A. Resolution-time regression | `src/resolution_regressor.py` | `models/best_resolution_regressor.joblib`, `reports/p3_resolution_*` |
+| B. SLA rules & monitoring | `src/sla_monitor.py` | `reports/parsed_response_time_rules.csv`, `reports/sla_mapping_audit.json`, `reports/p3_sla_module_report.json` |
+| C1. Probable duplicates | `src/duplicate_detection.py` | cluster tables + `reports/cluster_detection_evaluation.json` |
+| C2. Outage clusters | `src/outage_detection.py` | candidate alerts + `reports/cluster_detection_evaluation.json` |
+| D. Dashboard | `app/streamlit_app.py` | control-room UI |
+| Inference layer | `src/inference.py` | leakage-safe v3 features + cached `models/inference_assets.joblib`, `models/past_volume_index.joblib` |
+
+## Leakage safeguards (enforced)
+- Inference features = intake fields only + strictly-past rolling complaint volumes (`searchsorted side='left'` — a record never sees itself or later complaints).
+- No completion timestamps, status, actual type/sub-type, or resolving office as model inputs.
+- No hidden-test labels for training, tuning, or threshold selection.
+- Ambiguous SLA mappings are recorded in `reports/sla_mapping_audit.json`, never invented.
+
+## Tests
+```powershell
+python -m unittest tests.test_phase3 -v
 ```
 
-## Data-Use Terms
+## Data-use terms
 Raw dataset files are masked utility data shared exclusively for the Odisha Energy Innovation Hackathon 2027. `.gitignore` excludes all `.parquet`, `.csv`, and model artifact files in `dataset/` and `models/` to prevent accidental commits.

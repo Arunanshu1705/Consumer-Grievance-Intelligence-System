@@ -10,10 +10,6 @@ from typing import Optional
 
 import numpy as np
 import pandas as pd
-from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from src.config import RAW_CATEGORICAL_FEATURES
 from src.preprocessing import combine_date_time, select_intake_features
@@ -90,8 +86,18 @@ def build_intake_features(df: pd.DataFrame) -> pd.DataFrame:
     return features[ENGINEERED_NUMERIC_FEATURES + ALL_CATEGORICAL_FEATURES]
 
 
-def build_linear_preprocessor() -> ColumnTransformer:
-    """Create a sparse, leakage-safe ColumnTransformer for linear baselines."""
+def build_linear_preprocessor() -> "ColumnTransformer":
+    """Create a sparse, leakage-safe ColumnTransformer for linear baselines.
+
+    sklearn.compose/impute/preprocessing imports are deferred to call time:
+    this environment's Application Control policy blocks several sklearn native
+    binaries, and the tree/boosting pipelines do not need this preprocessor.
+    """
+    from sklearn.compose import ColumnTransformer
+    from sklearn.impute import SimpleImputer
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
     numeric_pipeline = Pipeline(
         steps=[
             ("imputer", SimpleImputer(strategy="median")),

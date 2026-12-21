@@ -1,0 +1,186 @@
+{
+  "best_model": "catboost",
+  "feature_config": "v3_past_volume",
+  "target_transform": "log1p_hours",
+  "val_metrics_overall": {
+    "mae_hours": 109.8582,
+    "median_ae_hours": 23.1361,
+    "rmse_hours": 385.1662,
+    "r2": 0.1995
+  },
+  "val_metrics_by_complaint_type": {
+    "Billing Matters": {
+      "n": 736,
+      "mae_hours": 1761.121,
+      "median_ae_hours": 473.6109,
+      "rmse_hours": 2683.2453
+    },
+    "Emergency": {
+      "n": 225,
+      "mae_hours": 30.9111,
+      "median_ae_hours": 22.1434,
+      "rmse_hours": 43.2927
+    },
+    "Meter Management": {
+      "n": 5153,
+      "mae_hours": 603.7465,
+      "median_ae_hours": 313.9477,
+      "rmse_hours": 1121.5071
+    },
+    "Meter Reading": {
+      "n": 99,
+      "mae_hours": 183.4003,
+      "median_ae_hours": 96.4173,
+      "rmse_hours": 366.7244
+    },
+    "No Power Supply-Area": {
+      "n": 22092,
+      "mae_hours": 38.8308,
+      "median_ae_hours": 20.8812,
+      "rmse_hours": 72.2097
+    },
+    "No Power Supply-Individual": {
+      "n": 54526,
+      "mae_hours": 34.6464,
+      "median_ae_hours": 16.431,
+      "rmse_hours": 65.6393
+    },
+    "Supply Issues": {
+      "n": 8771,
+      "mae_hours": 328.794,
+      "median_ae_hours": 320.3553,
+      "rmse_hours": 405.9174
+    }
+  },
+  "decile_diagnostics": [
+    {
+      "actual_decile": 0,
+      "n": 9162,
+      "actual_median_h": 0.9697,
+      "pred_median_h": 12.0429,
+      "mae_h": 21.6494
+    },
+    {
+      "actual_decile": 1,
+      "n": 9160,
+      "actual_median_h": 2.9421,
+      "pred_median_h": 13.4952,
+      "mae_h": 19.437
+    },
+    {
+      "actual_decile": 2,
+      "n": 9159,
+      "actual_median_h": 5.7978,
+      "pred_median_h": 18.1377,
+      "mae_h": 21.6624
+    },
+    {
+      "actual_decile": 3,
+      "n": 9160,
+      "actual_median_h": 13.04,
+      "pred_median_h": 27.1617,
+      "mae_h": 24.1492
+    },
+    {
+      "actual_decile": 4,
+      "n": 9160,
+      "actual_median_h": 22.0732,
+      "pred_median_h": 31.9452,
+      "mae_h": 24.0971
+    },
+    {
+      "actual_decile": 5,
+      "n": 9161,
+      "actual_median_h": 30.1664,
+      "pred_median_h": 38.463,
+      "mae_h": 24.75
+    },
+    {
+      "actual_decile": 6,
+      "n": 9159,
+      "actual_median_h": 49.4339,
+      "pred_median_h": 44.0289,
+      "mae_h": 31.6586
+    },
+    {
+      "actual_decile": 7,
+      "n": 9160,
+      "actual_median_h": 87.7371,
+      "pred_median_h": 52.7179,
+      "mae_h": 63.9175
+    },
+    {
+      "actual_decile": 8,
+      "n": 9160,
+      "actual_median_h": 188.6572,
+      "pred_median_h": 60.605,
+      "mae_h": 166.9175
+    },
+    {
+      "actual_decile": 9,
+      "n": 9161,
+      "actual_median_h": 601.465,
+      "pred_median_h": 77.0821,
+      "mae_h": 700.2892
+    }
+  ],
+  "all_model_results": [
+    {
+      "task": "resolution_hours",
+      "model": "dummy_median_log",
+      "feature_config": "v3_past_volume",
+      "target_transform": "log1p",
+      "mae_hours": 124.5225,
+      "median_ae_hours": 22.3149,
+      "rmse_hours": 443.974,
+      "r2": -0.0636,
+      "fit_seconds": 0.0,
+      "predict_seconds": 0.0
+    },
+    {
+      "task": "resolution_hours",
+      "model": "lightgbm",
+      "feature_config": "v3_past_volume",
+      "target_transform": "log1p",
+      "mae_hours": 113.0043,
+      "median_ae_hours": 21.9763,
+      "rmse_hours": 380.4954,
+      "r2": 0.2188,
+      "fit_seconds": 86.18,
+      "predict_seconds": 1.91
+    },
+    {
+      "task": "resolution_hours",
+      "model": "xgboost",
+      "feature_config": "v3_past_volume",
+      "target_transform": "log1p",
+      "mae_hours": 111.2182,
+      "median_ae_hours": 21.6331,
+      "rmse_hours": 384.5138,
+      "r2": 0.2022,
+      "fit_seconds": 97.18,
+      "predict_seconds": 0.95
+    },
+    {
+      "task": "resolution_hours",
+      "model": "catboost",
+      "feature_config": "v3_past_volume",
+      "target_transform": "log1p",
+      "mae_hours": 109.8582,
+      "median_ae_hours": 23.1361,
+      "rmse_hours": 385.1662,
+      "r2": 0.1995,
+      "fit_seconds": 811.21,
+      "predict_seconds": 1.38
+    }
+  ],
+  "leakage_notes": [
+    "No completion timestamps, status, type, sub-type, or resolving office used as features.",
+    "Past-volume features are strictly causal (searchsorted side='left').",
+    "Validation = official chronological val split; test split untouched."
+  ],
+  "limitations": [
+    "sklearn RandomForest/ExtraTrees unavailable: Application Control blocks sklearn native binaries; GBDT trio + dummy baseline compared instead.",
+    "Resolution time is only partially predictable from intake fields; long administrative tails dominate RMSE."
+  ]
+}
