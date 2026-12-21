@@ -30,20 +30,23 @@ st.set_page_config(page_title="GRIDINTEL | Grievance Intelligence", layout="wide
 THEME = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-:root{--navy:#142B49;--blue:#2878D0;--bg:#F4F7FB;--surface:#fff;--text:#27364A;--muted:#738196;--line:#E5EAF1;--green:#16845B;--amber:#D99A24;--red:#D94B4B}
-html,body,[class*="css"]{font-family:Inter,system-ui,sans-serif;color:var(--text)}
+:root{--navy:#10243A;--blue:#2563EB;--bg:#F5F7FB;--surface:#fff;--text:#172033;--muted:#64748B;--line:#E2E8F0;--green:#16A34A;--amber:#D97706;--red:#DC2626}
+html,body{font-family:Inter,system-ui,sans-serif;color:var(--text)}
 .stApp{background:var(--bg)}
-[data-testid="stSidebar"]{background:#102640;border-right:0}
-[data-testid="stSidebar"] *{color:#EAF0F8}
-[data-testid="stSidebar"] [data-testid="stButton"] button{background:transparent;border:0;border-radius:9px;text-align:left;padding:.65rem .8rem;font-weight:500}
-[data-testid="stSidebar"] [data-testid="stButton"] button:hover{background:#203B5B}
-[data-testid="stSidebar"] .stButton button[kind="primary"]{background:#2878D0;color:white}
-.brand{font-size:22px;letter-spacing:1.7px;font-weight:800;color:white;margin:8px 0 0}.brand-sub{font-size:11px;color:#A9B9CB;margin:3px 0 24px}
-.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.25px;color:var(--blue);font-weight:700;margin-bottom:5px}
-.page-title{font-size:29px;font-weight:700;color:var(--navy);line-height:1.2;margin:0}.page-desc{color:var(--muted);font-size:13px;margin:7px 0 20px}
-.metric{background:white;border:1px solid var(--line);border-radius:10px;padding:16px 17px;min-height:112px;box-shadow:0 2px 8px rgba(20,43,73,.035)}.metric-label{font-size:12px;color:var(--muted);font-weight:600}.metric-value{font-size:26px;font-weight:700;color:var(--navy);margin:7px 0 2px}.metric-note{font-size:11px;color:var(--muted)}
-.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:8px 0 14px}.status{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:600}.stMarkdown h2,.stMarkdown h3{color:var(--navy)}
+.main .block-container{max-width:1540px;padding-top:1.35rem;padding-bottom:2rem}
+[data-testid="stSidebar"]{background:#10243A;border-right:0}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"]{color:#EAF0F8}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"]{color:#AFC0D2}
+[data-testid="stSidebar"] [data-testid="stButton"] button{background:transparent;border:0;border-radius:8px;text-align:left;padding:.42rem .65rem;min-height:2.25rem;font-weight:500;color:#DCE6F0}
+[data-testid="stSidebar"] [data-testid="stButton"] button:hover{background:#1E3854}
+[data-testid="stSidebar"] .stButton button[kind="primary"]{background:#2563EB;color:white}
+.brand{font-size:20px;letter-spacing:1.5px;font-weight:800;color:white;margin:5px 0 0}.brand-sub{font-size:10px;color:#A9B9CB;margin:3px 0 20px}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--blue);font-weight:700;margin-bottom:4px}
+.page-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.2;margin:0}.page-desc{color:var(--muted);font-size:13px;margin:6px 0 16px}
+.metric{background:white;border:1px solid var(--line);border-radius:10px;padding:13px 15px;min-height:94px;box-shadow:0 2px 7px rgba(16,36,58,.035)}.metric-label{font-size:12px;color:var(--muted);font-weight:600}.metric-value{font-size:23px;font-weight:700;color:var(--text);margin:5px 0 1px}.metric-note{font-size:10px;color:var(--muted)}
+.section-title{font-size:16px;font-weight:650;color:var(--text);margin:5px 0 7px}.status{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:600}.stMarkdown h2,.stMarkdown h3{color:var(--text)}
 div[data-testid="stDataFrame"]{border-radius:8px} .stButton button,.stDownloadButton button{border-radius:8px;font-weight:600}
+@media(max-width:800px){.page-title{font-size:24px}.metric{padding:12px;min-height:88px}.metric-value{font-size:20px}}
 @media(max-width:800px){.page-title{font-size:24px}.metric{padding:12px;min-height:98px}.metric-value{font-size:21px}}
 </style>
 """
@@ -81,6 +84,126 @@ def metric(label, value, note="Operational data"):
 def header(title, desc, context="Operational workspace"):
     st.markdown(f'<div class="eyebrow">{context}</div><h1 class="page-title">{title}</h1><div class="page-desc">{desc}</div>', unsafe_allow_html=True)
 
+def section_heading(title, detail=None):
+    st.markdown(f'<div class="section-title">{title}</div>' + (f'<div class="metric-note">{detail}</div>' if detail else ''), unsafe_allow_html=True)
+
+def empty_state(message):
+    st.info(message)
+
+def format_chart(fig, height=260):
+    # Reserve a responsive right gutter for horizontal bars with outside labels.
+    has_outside_text=any(getattr(trace,"textposition",None)=="outside" for trace in fig.data)
+    fig.update_layout(template="plotly_white",height=height,margin=dict(l=12,r=62 if has_outside_text else 20,t=18,b=8),font=dict(family="Inter, Arial, sans-serif",size=11,color="#172033"),paper_bgcolor="white",plot_bgcolor="white",showlegend=True,legend=dict(font=dict(size=10),orientation="h",yanchor="bottom",y=1.02,xanchor="right",x=1),uniformtext_minsize=9,uniformtext_mode="hide")
+    fig.update_xaxes(showgrid=False,zeroline=False,tickfont=dict(color="#64748B"),title_font=dict(color="#64748B"))
+    fig.update_yaxes(showgrid=True,gridcolor="#E9EEF5",zeroline=False,tickfont=dict(color="#64748B"),title_font=dict(color="#64748B"))
+    return fig
+
+def render_chart(fig):
+    st.plotly_chart(format_chart(fig),use_container_width=True,config={"displayModeBar":False,"responsive":True})
+
+def render_table(frame, height=340):
+    if frame is None or frame.empty:
+        empty_state("No records are available for this view.")
+    else:
+        st.dataframe(frame,use_container_width=True,hide_index=True,height=height)
+
+def filter_reporting_period(frame, start_date=None, end_date=None):
+    """Return a copy with parsed dates and inclusive calendar-date filtering."""
+    out=frame.copy()
+    if "complaint_date" not in out:
+        return out.iloc[0:0].copy() if start_date is not None or end_date is not None else out
+    parsed=pd.to_datetime(out["complaint_date"],errors="coerce").dt.normalize()
+    out["_overview_date"]=parsed
+    if start_date is None and end_date is None:
+        return out
+    mask=parsed.notna()
+    if start_date is not None: mask &= parsed>=pd.Timestamp(start_date).normalize()
+    if end_date is not None: mask &= parsed<=pd.Timestamp(end_date).normalize()
+    return out.loc[mask].copy()
+
+def overview_category_counts(frame):
+    if "complaint_type" not in frame:
+        return pd.Series(dtype="int64",name="Complaints")
+    labels=frame["complaint_type"].astype("string").str.strip()
+    labels=labels.mask(labels.isna() | labels.eq(""),"Unknown")
+    counts=labels.value_counts(dropna=False)
+    assert int(counts.sum())==len(frame), "Every filtered complaint must map to exactly one category."
+    return counts
+
+def normalized_count_series(frame, column):
+    if column not in frame:
+        return pd.Series(dtype="int64",name="Complaints")
+    values=frame[column].astype("string").str.strip()
+    values=values.mask(values.isna() | values.eq(""),"Unknown")
+    return values.value_counts(dropna=False)
+
+def overview_kpis(frame):
+    counts=overview_category_counts(frame)
+    nps=sum(int(counts.get(label,0)) for label in ("No Power Supply-Individual","No Power Supply-Area"))
+    emergency=int(counts.get("Emergency",0))
+    if "resolution_hours" in frame:
+        durations=pd.to_numeric(frame["resolution_hours"],errors="coerce")
+    elif {"complaint_date","complaint_time","completion_by_date","completion_time"}.issubset(frame.columns):
+        from src.preprocessing import combine_date_time
+        registered=combine_date_time(frame["complaint_date"],frame["complaint_time"])
+        completed=combine_date_time(frame["completion_by_date"],frame["completion_time"])
+        durations=(completed-registered).dt.total_seconds()/3600.0
+    else:
+        durations=pd.Series(dtype=float)
+    durations=durations[durations.notna() & np.isfinite(durations) & (durations>=0)]
+    assert nps==sum(int(counts.get(label,0)) for label in ("No Power Supply-Individual","No Power Supply-Area"))
+    return {"total":len(frame),"no_power_supply":nps,"emergency":emergency,"average_resolution":float(durations.mean()) if len(durations) else None}
+
+def daily_complaint_counts(frame, start_date=None, end_date=None):
+    if "_overview_date" in frame: dates=frame["_overview_date"].dropna()
+    elif "complaint_date" in frame: dates=pd.to_datetime(frame["complaint_date"],errors="coerce").dt.normalize().dropna()
+    else: return pd.DataFrame(columns=["Date","Complaints"])
+    if dates.empty: return pd.DataFrame(columns=["Date","Complaints"])
+    start=pd.Timestamp(start_date).normalize() if start_date is not None else dates.min()
+    end=pd.Timestamp(end_date).normalize() if end_date is not None else dates.max()
+    if end<start: return pd.DataFrame(columns=["Date","Complaints"])
+    counts=dates.value_counts().sort_index().reindex(pd.date_range(start,end,freq="D"),fill_value=0)
+    return pd.DataFrame({"Date":counts.index,"Complaints":counts.to_numpy(dtype=int)})
+
+def recent_activity(frame, limit=12):
+    cols=[("complaint_id","Complaint ID"),("complaint_date","Complaint date"),("complaint_time","Complaint time"),("complaint_type","Complaint type"),("section_name","Section"),("source","Source")]
+    available=[(src,dst) for src,dst in cols if src in frame]
+    if not available: return pd.DataFrame()
+    out=frame.copy()
+    date_col="_overview_date" if "_overview_date" in out else "complaint_date" if "complaint_date" in out else None
+    if date_col:
+        sort_cols=[date_col]
+        if "complaint_time" in out:
+            out["_overview_time"]=pd.to_timedelta(out["complaint_time"].astype("string"),errors="coerce")
+            sort_cols.append("_overview_time")
+        out=out.sort_values(sort_cols,ascending=False,na_position="last",kind="stable")
+    out=out[[src for src,_ in available]].rename(columns=dict(available)).head(limit)
+    if "Complaint date" in out:
+        out["Complaint date"]=pd.to_datetime(out["Complaint date"],errors="coerce").dt.strftime("%d %b %Y")
+    return out
+
+def build_overview_metrics(filtered_df):
+    """Build every Overview value from one already period-filtered dataframe."""
+    frame=filtered_df
+    categories=overview_category_counts(frame)
+    offices=normalized_count_series(frame,"office_that_resolved_it")
+    sources=normalized_count_series(frame,"source")
+    kpis=overview_kpis(frame)
+    daily=daily_complaint_counts(frame)
+    result={**kpis,"category_counts":categories,"office_counts":offices,"source_counts":sources,
+            "daily_counts":daily,"recent_activity":recent_activity(frame),
+            "filtered_count":len(frame)}
+    # Reconciliation invariants. Raise immediately in development rather than
+    # presenting aggregates that disagree with the selected records.
+    assert result["total"]==len(frame)
+    assert int(categories.sum())==result["total"]
+    assert result["no_power_supply"]==sum(int(categories.get(k,0)) for k in ("No Power Supply-Individual","No Power Supply-Area"))
+    assert result["emergency"]==int(categories.get("Emergency",0))
+    if "office_that_resolved_it" in frame: assert int(offices.sum())==result["total"]
+    if "source" in frame: assert int(sources.sum())==result["total"]
+    assert int(daily["Complaints"].sum())==int(frame["_overview_date"].notna().sum()) if "_overview_date" in frame else int(daily["Complaints"].sum())==result["total"]
+    return result
+
 def section_data(name="val"):
     try:
         return get_split(name), None
@@ -93,6 +216,28 @@ def chart_or_empty(data, message="No data available for this view."):
 
 def run_predictions(frame):
     return inference.run_all_predictions(frame, index=get_history_index())
+
+INTAKE_COLUMNS=("source","complaint_date","complaint_time","circle_name","division_name","sub_division_name","section_name","segment_rural_urban","category")
+
+def validate_batch_frame(frame):
+    """Return actionable CSV validation errors without dropping any rows."""
+    errors=[]
+    if frame.empty: return ["The CSV contains no complaint records."]
+    missing=sorted(set(INTAKE_COLUMNS)-set(frame.columns))
+    if missing: errors.append("Missing required columns: " + ", ".join(missing))
+    present=[c for c in INTAKE_COLUMNS if c in frame]
+    for col in present:
+        nulls=int(frame[col].isna().sum())
+        blanks=int(frame[col].astype("string").str.strip().eq("").fillna(False).sum())
+        if nulls or blanks: errors.append(f"{col}: {nulls+blanks} blank or missing value(s).")
+    if "complaint_date" in frame:
+        invalid=int(pd.to_datetime(frame.complaint_date,errors="coerce").isna().sum())
+        if invalid: errors.append(f"complaint_date: {invalid} invalid date value(s).")
+    if "complaint_time" in frame:
+        parsed=pd.to_timedelta(frame.complaint_time.astype("string"),errors="coerce")
+        invalid=int(parsed.isna().sum() + (parsed>=pd.Timedelta(days=1)).sum())
+        if invalid: errors.append(f"complaint_time: {invalid} invalid time value(s). Use HH:MM:SS.")
+    return errors
 
 def nav_to(page):
     st.session_state["page"] = page
@@ -118,110 +263,189 @@ with st.sidebar:
 page = st.session_state.page
 
 if page == "Overview":
-    header("Operations overview", "A current view of complaint demand, model readiness and response operations.", "COMMAND CENTRE")
+    header("GRIDINTEL — Operations Overview", "Complaint intelligence from the available historical validation records.", "OPERATIONS CONTROL CENTRE")
     d, err = section_data("val")
     if d is None:
         st.warning(f"Complaint data unavailable: {err}")
-        for label in ["Total complaints","Pending complaints","Emergency alerts requiring review","Confirmed SLA breaches","Active outage clusters"]:
-            metric(label,"N/A","Source data unavailable")
+        cols=st.columns(4)
+        for col,label in zip(cols,["Total complaints","No Power Supply","Emergency complaints","Average resolution"]):
+            with col: metric(label,"N/A","Source data unavailable")
     else:
-        total = len(d)
-        pending = (d["complaint_status"].astype(str).str.lower().str.contains("pending|open",na=False).sum() if "complaint_status" in d else None)
-        recent = d.sort_values("complaint_date",ascending=False).head(12000)
-        a,b,c,e,f = st.columns(5)
-        with a: metric("Total complaints",f"{total:,}","Validation records")
-        with b: metric("Pending complaints",f"{pending:,}" if pending is not None else "N/A","Status field unavailable" if pending is None else "Open or pending status")
-        with c: metric("Emergency alerts requiring review","N/A","Run emergency scoring on intake records")
-        with e: metric("Confirmed SLA breaches","N/A","Requires current operational status data")
-        with f: metric("Active outage clusters","N/A","Candidate detection runs on demand")
-        left,right=st.columns([1.5,1])
+        dates=pd.to_datetime(d["complaint_date"],errors="coerce") if "complaint_date" in d else pd.Series(dtype="datetime64[ns]")
+        valid_dates=dates.dropna()
+        if len(valid_dates):
+            start,end=valid_dates.min().date(),valid_dates.max().date()
+            period=st.date_input("Reporting period · validation records",value=(start,end),key="overview_period")
+            selected_start,selected_end=period if isinstance(period,tuple) and len(period)==2 else (start,end)
+            filtered=filter_reporting_period(d,selected_start,selected_end)
+            period_label=f"Selected: {selected_start:%d %b %Y} – {selected_end:%d %b %Y} · validation coverage: {start:%d %b %Y} – {end:%d %b %Y}"
+        else:
+            selected_start=selected_end=None
+            filtered=filter_reporting_period(d)
+            period_label="Date range unavailable · validation dataset"
+        d=filtered
+        overview=build_overview_metrics(d)
+        kpis=overview
+        total=kpis["total"]
+        counts=overview["category_counts"]
+        nps=kpis["no_power_supply"] if "complaint_type" in d else None
+        emergency=kpis["emergency"] if "complaint_type" in d else None
+        average=kpis["average_resolution"]
+        cols=st.columns(4)
+        values=[("Total complaints",f"{total:,}",period_label),("No Power Supply",f"{nps:,}" if nps is not None else "N/A","Complaint type label unavailable" if nps is None else "Historical labeled complaints"),("Emergency complaints",f"{emergency:,}" if emergency is not None else "N/A","Complaint type label unavailable" if emergency is None else "Historical labeled complaints"),("Average resolution",f"{average:.1f} h" if average is not None else "N/A","Actual duration unavailable" if average is None else "Mean actual resolution duration")]
+        for col,(label,value,note) in zip(cols,values):
+            with col: metric(label,value,note)
+        left,right=st.columns([1.35,1])
         with left:
-            st.subheader("Complaint volume over time")
-            ts=pd.to_datetime(d["complaint_date"],errors="coerce").dropna().dt.to_period("M").astype(str).value_counts().sort_index()
-            if len(ts): st.plotly_chart(px.line(x=ts.index,y=ts.values,markers=True,labels={"x":"Month","y":"Complaints"}),use_container_width=True)
-            else: chart_or_empty(None)
+            section_heading("Complaint trend",period_label)
+            trend=overview["daily_counts"]
+            if len(trend):
+                fig=px.line(trend,x="Date",y="Complaints",markers=True,labels={"Date":"Date","Complaints":"Complaints"},color_discrete_sequence=["#2563EB"],custom_data=["Date"])
+                fig.update_traces(hovertemplate="Date: %{x|%d %b %Y}<br>Complaints: %{y:,}<extra></extra>")
+                fig.update_xaxes(tickformat="%d %b",nticks=8,rangeslider_visible=False)
+                render_chart(fig)
+            else: empty_state("Complaint dates are unavailable for this reporting period.")
         with right:
-            st.subheader("Complaint categories")
+            section_heading("Complaint distribution by category")
             if "complaint_type" in d:
-                counts=d.complaint_type.fillna("Unknown").value_counts().head(8).rename_axis("Category").reset_index(name="Complaints")
-                st.plotly_chart(px.bar(counts,x="Complaints",y="Category",orientation="h",color_discrete_sequence=["#2878D0"]),use_container_width=True)
-            else: chart_or_empty(None,"Category labels are not available in this intake dataset.")
+                category_data=counts.rename_axis("Category").reset_index(name="Complaints").sort_values("Complaints").tail(12)
+                category_data["Share"]=(100*category_data["Complaints"]/max(total,1)).round(1)
+                fig=px.bar(category_data,x="Complaints",y="Category",orientation="h",text="Complaints",custom_data=["Share"],color_discrete_sequence=["#2864E8"])
+                fig.update_traces(textposition="outside",cliponaxis=False,hovertemplate="%{y}<br>Complaints: %{x:,}<br>Share: %{customdata[0]:.1f}%<extra></extra>")
+                fig.update_xaxes(title_text=None,range=[0,max(category_data["Complaints"].max()*1.18,1)])
+                fig.update_yaxes(title_text=None,categoryorder="total ascending")
+                render_chart(fig)
+            else: empty_state("Category labels are not available in this validation split.")
         left,right=st.columns(2)
         with left:
-            st.subheader("Office workload")
+            section_heading("Office workload")
             col="office_that_resolved_it" if "office_that_resolved_it" in d else None
-            if col: st.plotly_chart(px.bar(d[col].fillna("Unknown").value_counts().head(10).rename_axis("Office").reset_index(name="Complaints"),x="Office",y="Complaints",color_discrete_sequence=["#142B49"]),use_container_width=True)
-            else: chart_or_empty(None,"Office labels are unavailable in this data split.")
+            if col:
+                offices=overview["office_counts"].head(8).sort_values().rename_axis("Office").reset_index(name="Complaints")
+                render_chart(px.bar(offices,x="Complaints",y="Office",orientation="h",text="Complaints",color_discrete_sequence=["#142B45"]).update_traces(textposition="outside",cliponaxis=False))
+            else: empty_state("Resolved office labels are unavailable in this validation split.")
         with right:
-            st.subheader("Complaint source")
-            if "source" in d: st.plotly_chart(px.pie(d,names="source",hole=.58),use_container_width=True)
-            else: chart_or_empty(None)
-        st.subheader("Recent complaints")
-        cols=[x for x in ["complaint_id","complaint_type","section_name","category","complaint_date","complaint_status"] if x in recent]
-        if cols: st.dataframe(recent[cols].head(12),use_container_width=True,hide_index=True)
-        else: chart_or_empty(None,"Complaint identifiers are not present in this dataset.")
-        if st.button("View complaint workspace",type="primary"): nav_to("Complaint Management"); st.rerun()
+            section_heading("Complaint source")
+            if "source" in d:
+                sources=overview["source_counts"].sort_values().rename_axis("Source").reset_index(name="Complaints")
+                render_chart(px.bar(sources,x="Complaints",y="Source",orientation="h",text="Complaints",color_discrete_sequence=["#16A6A1"]).update_traces(textposition="outside",cliponaxis=False))
+            else: empty_state("Complaint source is not available in this dataset.")
+        section_heading("Recent activity",period_label)
+        recent=overview["recent_activity"]
+        if not recent.empty: render_table(recent,height=310)
+        else: empty_state("Recent complaint fields are not available in this dataset.")
 
 elif page == "Complaint Management":
-    header("Complaint management","Score an individual intake or process a CSV using the validated inference pipeline.","OPERATIONS")
+    header("Complaint Management","Register, classify and route consumer grievances using AI-powered complaint intelligence.","OPERATIONS WORKSPACE")
     single,batch=st.tabs(["Single complaint","Batch processing"])
     with single:
-        st.caption("Provide intake-time information only. Emergency scores are triage signals and require human review.")
+        st.caption("Enter information available when the complaint is registered. Predictions support staff review and do not confirm registration or dispatch.")
         with st.form("single_form"):
+            section_heading("Complaint information","Required intake fields · no post-resolution information")
             one,two,three=st.columns(3)
-            with one:
-                source=st.text_input("Source / channel", "Call Centre")
-                segment=st.selectbox("Consumer segment",["RURAL","URBAN"])
-                category=st.text_input("Tariff category","DOM_OTH")
-            with two:
-                circle=st.text_input("Circle")
-                division=st.text_input("Division")
-                subdivision=st.text_input("Sub-division")
-            with three:
-                section=st.text_input("Section")
-                date=st.date_input("Complaint date",value=pd.Timestamp.today().date())
-                time=st.time_input("Complaint time")
+            with one: source=st.text_input("Source / channel *", "Call Centre",placeholder="e.g. Call Centre")
+            with two: segment=st.selectbox("Consumer segment *",["RURAL","URBAN"])
+            with three: category=st.text_input("Tariff category *","DOM_OTH",placeholder="e.g. DOM_OTH")
+            section_heading("Administrative location","Use the location reported at intake")
+            one,two,three,four=st.columns(4)
+            with one: circle=st.text_input("Circle *",placeholder="Enter circle")
+            with two: division=st.text_input("Division *",placeholder="Enter division")
+            with three: subdivision=st.text_input("Sub-division *",placeholder="Enter sub-division")
+            with four: section=st.text_input("Section *",placeholder="Enter section")
+            section_heading("Complaint date and time")
+            one,two=st.columns(2)
+            with one: date=st.date_input("Complaint date *",value=pd.Timestamp.today().date())
+            with two: time=st.time_input("Complaint time *")
             predict=st.form_submit_button("Predict complaint",type="primary")
         if predict:
+            required_values={"Source / channel":source,"Tariff category":category,"Circle":circle,"Division":division,"Sub-division":subdivision,"Section":section}
+            missing=[name for name,value in required_values.items() if not str(value).strip()]
+            if missing:
+                st.error("Complete required fields: " + ", ".join(missing) + ".")
+                st.stop()
             rec=pd.DataFrame([{"source":source,"complaint_date":str(date),"complaint_time":time.strftime("%H:%M:%S"),"circle_name":circle,"division_name":division,"sub_division_name":subdivision,"section_name":section,"segment_rural_urban":segment,"category":category}])
             try:
                 with st.spinner("Building causal intake features and scoring…"): result=run_predictions(rec)
-                st.subheader("Prediction summary")
+                st.markdown("<div class='section-title'>AI prediction summary</div>",unsafe_allow_html=True)
+                st.caption("Model outputs are recommendations for staff review, not confirmed complaint outcomes.")
                 cards=st.columns(4)
-                vals=[("Complaint category",result.get("complaint_type",[None])[0]),("Recommended office",result.get("office",[None])[0]),("Emergency risk",f"{float(result['emergency_prob'][0]):.1%} · review required" if result.get("emergency_prob") is not None else None),("Estimated resolution",f"{float(result['resolution_hours_pred'][0]):.1f} hours" if result.get("resolution_hours_pred") is not None else None)]
-                for col,(label,value) in zip(cards,vals):
-                    with col: metric(label,value if value not in (None,"") else "N/A","Model output; review before action" if label=="Emergency risk" else "Model output")
+                predicted_type=result.get("complaint_type",[None])[0]
+                type_detail="AI-generated classification"
                 if result.get("complaint_type_probs") is not None:
-                    st.caption("Classification probabilities are model estimates.")
+                    probabilities=np.asarray(result["complaint_type_probs"])
+                    if probabilities.ndim==2 and len(probabilities) and probabilities.shape[1]: type_detail+=f" · model probability {float(np.max(probabilities[0])):.1%}"
+                office=result.get("office",[None])[0]
+                emergency_prob=float(result["emergency_prob"][0]) if result.get("emergency_prob") is not None else None
+                emergency_flag=bool(result["emergency_flag"][0]) if result.get("emergency_flag") is not None else None
+                resolution=float(result["resolution_hours_pred"][0]) if result.get("resolution_hours_pred") is not None else None
+                vals=[("Predicted category",predicted_type,type_detail),("Recommended office",office,"Predicted routing · confirm assignment"),("Emergency assessment",f"{emergency_prob:.1%}" if emergency_prob is not None else None,"Potentially urgent · human review" if emergency_flag else "Model risk score"),("Estimated resolution",f"{resolution:.1f} h" if resolution is not None else None,"Estimate, not a guaranteed deadline")]
+                for col,(label,value,note) in zip(cards,vals):
+                    with col: metric(label,value if value not in (None,"") else "N/A",note)
+                if emergency_flag:
+                    st.error("Potentially urgent: verify this complaint using established emergency-response procedures.")
+                st.warning("AI-generated emergency flags are triage signals and require human verification.")
+                if result.get("complaint_type_probs") is not None:
                     p=np.asarray(result["complaint_type_probs"])[0]; labels=result.get("complaint_type_labels",[])
-                    if labels: st.dataframe(pd.DataFrame({"Category":labels,"Probability":p}).sort_values("Probability",ascending=False).head(7),use_container_width=True,hide_index=True)
-                st.info("SLA interpretation needs a resolved rule mapping. Duplicate and outage association needs the relevant historical detection run.")
-            except Exception as exc: st.error(f"Prediction could not be completed: {type(exc).__name__}: {exc}")
+                    if labels: st.dataframe(pd.DataFrame({"Category":labels,"Model probability":p}).sort_values("Model probability",ascending=False).head(7).style.format({"Model probability":"{:.1%}"}),use_container_width=True,hide_index=True)
+                with st.expander("SLA assessment and next checks",expanded=True):
+                    sla=result.get("sla")
+                    if isinstance(sla,pd.DataFrame) and len(sla):
+                        st.dataframe(sla,use_container_width=True,hide_index=True)
+                        st.caption("SLA interpretation depends on the rule mapping. Ambiguous or unmatched rules require manual review.")
+                    else: st.info("SLA rule details are unavailable or could not be resolved; manual review required.")
+                    checks=[]
+                    if emergency_flag: checks.append("Verify the potential emergency flag.")
+                    if predicted_type: checks.append("Review the predicted complaint category.")
+                    if office: checks.append("Confirm the recommended office before assignment.")
+                    checks.append("Review SLA applicability before communicating a deadline.")
+                    st.markdown("\n".join(f"- {item}" for item in checks))
+                st.caption("The predicted office is not a confirmed assignment. Resolution duration is an estimate. Ambiguous SLA rules require manual review.")
+            except Exception as exc: st.error(f"Prediction could not be completed ({type(exc).__name__}). Check the intake values and model availability, then retry.")
     with batch:
+        st.caption("Upload a CSV with the accepted intake fields. Every row is validated before scoring; invalid files are not silently filtered.")
+        st.code(",".join(INTAKE_COLUMNS),language=None)
+        template=pd.DataFrame(columns=INTAKE_COLUMNS)
+        st.download_button("Download CSV template",template.to_csv(index=False),"gridintel_intake_template.csv","text/csv")
         upload=st.file_uploader("Upload complaint CSV",type=["csv"])
         if upload:
             try:
                 frame=pd.read_csv(upload)
-                required={"source","complaint_date","complaint_time","circle_name","division_name","sub_division_name","section_name","segment_rural_urban","category"}
-                missing=sorted(required-set(frame.columns))
-                if missing: st.error("Required intake columns missing: "+", ".join(missing))
-                elif frame.empty: st.warning("The uploaded file contains no records.")
+                validation_errors=validate_batch_frame(frame)
+                if validation_errors:
+                    st.error("CSV validation failed. No rows were scored.")
+                    for issue in validation_errors: st.write(f"- {issue}")
                 else:
-                    st.write(f"Validated {len(frame):,} intake rows"); st.dataframe(frame.head(10),use_container_width=True,hide_index=True)
+                    st.success(f"CSV valid · {len(frame):,} records ready for scoring.")
+                    st.dataframe(frame.head(10),use_container_width=True,hide_index=True)
                     if st.button("Run batch predictions",type="primary"):
                         try:
                             progress=st.progress(0,text="Scoring records…")
                             pred=run_predictions(frame); progress.progress(100,text="Scoring complete")
                             out=frame.copy()
-                            out["pred_complaint_type"]=pred.get("complaint_type")
-                            out["pred_office"]=pred.get("office")
+                            if pred.get("complaint_type") is not None: out["pred_complaint_type"]=pred["complaint_type"]
+                            if pred.get("office") is not None: out["pred_office"]=pred["office"]
+                            if pred.get("emergency_prob") is not None: out["pred_emergency_prob"]=pred["emergency_prob"]
+                            if pred.get("emergency_flag") is not None: out["pred_emergency_flag"]=pred["emergency_flag"]
                             if pred.get("resolution_hours_pred") is not None: out["pred_resolution_hours"]=pred["resolution_hours_pred"]
+                            if not {"pred_complaint_type","pred_office"}.issubset(out.columns):
+                                raise RuntimeError("Required complaint or office prediction is unavailable from the active models.")
                             st.session_state["batch_results"]=out
                         except Exception as exc: st.error(f"Batch scoring failed: {type(exc).__name__}: {exc}")
             except Exception as exc: st.error(f"CSV could not be read: {type(exc).__name__}: {exc}")
         if "batch_results" in st.session_state:
             out=st.session_state.batch_results
-            st.subheader("Scored results"); st.dataframe(out,use_container_width=True,hide_index=True)
+            st.subheader("Batch prediction results")
+            cards=st.columns(4)
+            for col,(label,value,note) in zip(cards,[("Uploaded",len(out),"input records"),("Processed",len(out),"all validated records"),("Review",int(out.get("pred_emergency_flag",pd.Series(False,index=out.index)).fillna(False).astype(bool).sum()),"emergency flags"),("Failed",0,"no scoring failures")]):
+                with col: metric(label,f"{value:,}",note)
+            summary_cols=[c for c in ["pred_complaint_type","pred_office"] if c in out]
+            if summary_cols:
+                left,right=st.columns(2)
+                with left:
+                    if "pred_complaint_type" in out: st.caption("Predicted category distribution"); st.dataframe(out.pred_complaint_type.value_counts(dropna=False).rename_axis("Predicted category").reset_index(name="Records"),use_container_width=True,hide_index=True)
+                with right:
+                    if "pred_office" in out: st.caption("Predicted office distribution"); st.dataframe(out.pred_office.value_counts(dropna=False).rename_axis("Predicted office").reset_index(name="Records"),use_container_width=True,hide_index=True)
+            st.dataframe(out,use_container_width=True,hide_index=True)
             submission=pd.DataFrame(index=out.index)
             if "complaint_id" in out: submission["complaint_id"]=out["complaint_id"]
             submission["pred_complaint_type"]=out["pred_complaint_type"]; submission["pred_office"]=out["pred_office"]
@@ -229,42 +453,51 @@ elif page == "Complaint Management":
             st.download_button("Download predictions CSV",submission.to_csv(index=False),"gridintel_predictions.csv","text/csv",type="primary")
 
 elif page == "AI Intelligence":
-    header("AI intelligence","Validated model performance, promoted artifacts and inference capabilities.","MODEL GOVERNANCE")
+    header("AI Intelligence","Validation performance and active model governance for GRIDINTEL prediction services.","MODEL GOVERNANCE")
     manifest=read_json("models/model_manifest.json")
     models=manifest.get("models",[])
+    evaluation=read_json("reports/phase4/final_validation_summary.json")
+    resolved={m.get("name"):m for m in models}
+    validation=evaluation.get("validation_metrics",{})
+    complaint=validation.get("complaint_classification",{}).get("phase4_xgboost",{})
+    office=validation.get("office_routing",{}).get("phase4_lgbm_cal_promoted",{})
+    emergency=validation.get("emergency_detection",{}).get("phase4_catboost_promoted",{})
+    resolution=validation.get("resolution_time",{}).get("phase4_audited_on_corrected_features",{})
+    st.caption("Chronological validation · 01 Dec 2025–31 Jan 2026 · 91,685 records. These are offline evaluation results, not live service metrics.")
+    section_heading("AI performance overview")
+    groups=[("Complaint classification",[("Macro-F1",complaint.get("macro_f1")),("Accuracy",complaint.get("accuracy")),("Emergency recall",None)]),("Office routing",[("Macro-F1",office.get("macro_f1")),("Accuracy",office.get("accuracy"))]),("Emergency detection",[("Precision",emergency.get("precision")),("Recall",emergency.get("recall")),("F1-score",emergency.get("f1")),("PR-AUC",emergency.get("pr_auc"))]),("Resolution-time prediction",[("MAE (hours)",resolution.get("mae_hours")),("Median AE (hours)",resolution.get("median_ae_hours")),("R²",resolution.get("r2"))])]
+    for title,items in groups:
+        st.markdown(f"**{title}**")
+        cols=st.columns(len(items))
+        for col,(label,value) in zip(cols,items):
+            with col: metric(label,f"{value:.3f}" if isinstance(value,(int,float)) else "N/A","Chronological validation")
+    st.caption("Macro-F1 weights each class equally, making it useful when complaint categories have very different record counts.")
+    section_heading("Model comparison","Published Phase 2 and Phase 4 validation results · same chronological validation split")
+    comparison=pd.DataFrame([
+        {"Task":"Complaint classification","Model":"Phase 2 CatBoost","Macro-F1":0.4611,"Accuracy":0.6777},
+        {"Task":"Complaint classification","Model":"Phase 4 XGBoost · promoted","Macro-F1":0.4525,"Accuracy":0.6896},
+        {"Task":"Office routing","Model":"Phase 2 LightGBM calibrated","Macro-F1":0.7545,"Accuracy":0.9861},
+        {"Task":"Office routing","Model":"Phase 4 LightGBM calibrated · promoted","Macro-F1":0.7445,"Accuracy":0.9849},
+    ])
+    fig=px.bar(comparison,x="Task",y="Macro-F1",color="Model",barmode="group",color_discrete_sequence=["#94A3B8","#2864E8"])
+    render_chart(fig)
+    st.caption("Phase 4 did not improve macro-F1 over the listed Phase 2 comparator for these tasks; promoted models reflect the validated deployment choice, not a claim of metric improvement.")
+    section_heading("Feature importance")
+    st.info("No active-model feature-importance report or SHAP output is available in the validated artifacts. Feature importance and causal effects are not inferred from model probabilities.")
+    section_heading("Explainable AI")
+    st.info("The inference interface exposes class probabilities for complaint and office predictions, but does not provide validated per-record feature contributions. Individual explanations are unavailable.")
+    st.warning("Emergency detection is a human-review signal. It is not suitable for autonomous emergency triage.")
+    section_heading("Model information")
     if models:
-        st.subheader("Active model registry")
-        view=[]
+        rows=[]
         for item in models:
-            view.append({"Model":item.get("name"),"Version":item.get("version","—"),"Algorithm":item.get("algorithm","—"),"Artifact":Path(item.get("filename","")).name or "—","Status":item.get("promotion_status","—"),"Metrics":json.dumps(item.get("evaluation_metrics",item.get("evaluation_metrics_on_corrected_features",{})),sort_keys=True)})
-        st.dataframe(pd.DataFrame(view),use_container_width=True,hide_index=True)
+            rows.append({"Model":item.get("name","Unavailable"),"Version":item.get("version","Unavailable"),"Algorithm":item.get("algorithm","Unavailable"),"Status":item.get("promotion_status","Unavailable"),"Artifact present":"Yes" if item.get("filename") and (ROOT/item["filename"]).exists() else "No"})
+        st.dataframe(pd.DataFrame(rows),use_container_width=True,hide_index=True)
         for item in models:
-            with st.expander(item.get("name","Model")):
-                st.json(item)
-    else: st.info("Model manifest is unavailable.")
-    left,right=st.columns(2)
-    with left:
-        st.subheader("Complaint classification")
-        model=next((m for m in models if m.get("name")=="complaint_type_classifier"),{})
-        st.write("Macro-F1:",model.get("evaluation_metrics",{}).get("macro_f1","N/A")," · Accuracy:",model.get("evaluation_metrics",{}).get("accuracy","N/A"))
-        cm=next((p for p in ["reports/plots/cm_p2_complaint_xgboost__v3_past_volume__tempered_sqrt.png"] if (ROOT/p).exists()),None)
-        if cm: st.image(str(ROOT/cm),caption="Chronological validation confusion matrix")
-        else: st.info("Confusion matrix image unavailable.")
-    with right:
-        st.subheader("Office routing")
-        model=next((m for m in models if m.get("name")=="office_router"),{})
-        st.write("Macro-F1:",model.get("evaluation_metrics",{}).get("macro_f1","N/A")," · Accuracy:",model.get("evaluation_metrics",{}).get("accuracy","N/A"))
-        cm=next((p for p in ["reports/plots/cm_p2_office_office_direct_lightgbm_cal__v3_past_volume__direct_tail_cal.png"] if (ROOT/p).exists()),None)
-        if cm: st.image(str(ROOT/cm),caption="Chronological validation confusion matrix")
-        else: st.info("Confusion matrix image unavailable.")
-    st.subheader("Emergency detection · human review required")
-    em=next((m for m in models if m.get("name")=="emergency_detector"),{}).get("evaluation_metrics",{})
-    cols=st.columns(5)
-    for col,key in zip(cols,["threshold","precision","recall","f1","pr_auc"]):
-        with col: metric(key.replace("_"," ").title(),em.get(key,"N/A"),"Chronological validation")
-    st.warning("Emergency scores are triage recommendations. They must be reviewed by an operator and must not drive autonomous safety decisions.")
-    st.subheader("Explainability")
-    st.info("The current inference interface exposes class probabilities where supported. This repository does not provide validated SHAP explanations for active model bundles, so feature contributions are unavailable.")
+            with st.expander(f"Technical details · {item.get('name','model')}"):
+                st.markdown(f"**Feature configuration:** {item.get('feature_config','Not recorded')}  \n**Target:** {item.get('target_variable','Not recorded')}  \n**Training details:** Not recorded in the manifest.")
+    else: empty_state("The model manifest is unavailable.")
+    st.caption(f"Manifest version {manifest.get('manifest_version','Unavailable')} · generated {manifest.get('generated_at','date unavailable')}")
 
 elif page == "Outage & Emergency Monitoring":
     header("Outage & emergency monitoring","Review emergency triage signals and inspect outage cluster candidates from labeled records.","CONTROL ROOM")
