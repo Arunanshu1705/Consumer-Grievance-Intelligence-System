@@ -607,8 +607,10 @@ elif page == "SLA & Resolution Tracking":
                 now=table.registered_at.max()+pd.Timedelta(days=60) if now_mode.startswith("Historical") else pd.Timestamp.now()
                 table["sla_status"]=sla_monitor.classify_sla_status(table,now=now)
                 st.session_state["sla_results"]=table
+                st.session_state["sla_scope"]=(str(start),str(end),tuple((key,tuple(values)) for key,values in selected_filters.items()),int(count),now_mode)
             except Exception as exc: st.error(f"SLA calculation failed: {type(exc).__name__}: {exc}")
-        table=st.session_state.get("sla_results")
+        current_sla_scope=(str(start),str(end),tuple((key,tuple(values)) for key,values in selected_filters.items()),int(count),now_mode)
+        table=st.session_state.get("sla_results") if st.session_state.get("sla_scope")==current_sla_scope else None
         if table is not None:
             status=table.sla_status.astype(str)
             mapping={"resolved_within_sla":"SLA compliant","resolved_after_sla":"Confirmed breach","overdue":"Open · overdue","possible_breach_zone":"Ambiguous · possible breach zone","approaching_deadline":"Open · approaching deadline","on_track":"Open · on track","no_applicable_rule":"Unmatched · manual review"}
